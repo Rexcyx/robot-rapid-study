@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' blob: data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='1' width='34' height='34' rx='9' fill='%23006457'/%3E%3Cpath d='M8 26h12m-7-1 6-9-4-6h10v5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<title>工业机器人操作与编程 · A / B 原卷练习室</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#152e31;--muted:#576d6c;--green:#006457;--tint:#e4f1eb;--line:#dbe3de;--red:#a33c20;--pale:#f6f8f5;font:16px/1.6 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--pale);font-synthesis:none}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:42px;padding:8px 13px;color:inherit;font-weight:550;font-size:14px;border:0;border-radius:9px;background:transparent;transition:background .13s,color .13s}
+button:hover{background:#e8eeea}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #da853c;outline-offset:3px}
+[hidden]{display:none!important}
+:where(svg){display:block}
+.ico{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(1120px,91%);margin:auto}
+header{background:#fcfdfb;border-bottom:1px solid var(--line)}
+.bar,nav,.flex,.line,.foot,.actions,.strip,.tags,.outhead,.entry,.bar button,.feature,.sect,.titleRow{display:flex;align-items:center;gap:10px}
+.bar,.line,.foot,.sect,.titleRow,.outhead{justify-content:space-between}
+.bar{height:76px}
+.wordmark,.wordmark:hover{background:none;font-size:18px;letter-spacing:.4px;font-weight:700;padding:0}
+nav{gap:6px}
+nav button{color:#375451}
+nav button.current,button.starred{background:var(--tint);color:var(--green)}
+nav .badge{font:600 13px Consolas,monospace;min-width:20px;background:#e9efed;padding:3px 5px;border-radius:5px}
+main{outline:0;padding-bottom:42px}
+small,.small,.muted,.foot{font-size:14px;color:var(--muted)}
+h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:pretty}
+h1{font-size:32px;letter-spacing:-.4px}
+h2{font-size:22px}
+h3{font-size:18px}
+.mono,.eyebrow,.num,.eyeline{font-family:Consolas,"Microsoft YaHei UI",monospace;font-variant-numeric:tabular-nums}
+.mono{font-size:.94em}
+.primary,.secondary,.danger{min-height:48px;padding:11px 22px;font-size:16px;font-weight:600;border-radius:9px}
+.primary,.danger{background:var(--green);color:#fff}
+.primary:hover{background:#034f45}
+.secondary{background:#fff;border:1px solid #ccd9d2}
+.secondary:hover{background:#edf3ef}
+.danger,.danger:hover{background:var(--red)}
+.link{color:var(--green)}
+.feature{min-height:333px;justify-content:space-between;position:relative;gap:0;padding:30px 0 30px}
+.feature .info{position:relative;z-index:1;flex-shrink:0}
+.art{width:43%;pointer-events:none}
+.art svg{width:100%}
+.eyebrow,.eyeline{color:var(--green);letter-spacing:1.35px;font-size:14px;font-weight:bold;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:24px;height:3px;background:#dc7836}
+.feature h1{font-size:clamp(34px,4.07vw,51px);letter-spacing:-1.1px;margin:11px 0 14px}
+.progressText{display:flex;gap:13px;align-items:center;font-size:15px;color:#4d6763;flex-wrap:wrap}
+.progressText b{font-size:19px;color:var(--ink);font-family:Consolas,monospace}
+.dot{background:#a0ada8;display:inline-block;width:4px;height:4px;border-radius:10px}
+.actions{flex-wrap:wrap;margin-top:27px;gap:12px}
+.feature .primary{padding:13px 25px;min-width:180px}
+.feature .secondary{min-height:52px}
+.feature .primary .ico{margin-left:12px}
+.resume{font-size:14px;margin-top:15px;color:var(--muted)}
+.sect{padding:22px 0 14px;border-top:1px solid #cfdad4}
+.sect button{padding:6px 0 6px 12px}
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:0 42px}
+.mod{justify-content:flex-start;text-align:left;gap:17px;padding:17px 6px 17px 0;border-radius:0;border-bottom:1px solid var(--line);min-width:0}
+.mod:hover,.row:hover{background:#edf2ee}
+.mod .pic{width:50px;height:50px;background:#e0eee8;border-radius:13px;display:grid;place-content:center;color:#125e53;flex:none}
+.mod .pic .ico{width:27px;height:27px;stroke-width:1.5}
+.mod .sum{flex:1;min-width:0}
+.mod .sum strong{display:block;font-size:18px;letter-spacing:.1px}
+.mod .sum small{font-weight:400;display:block;margin-top:3px;font-size:13px;line-height:1.55}
+.mod .num{font-size:15px;font-weight:400;color:var(--muted)}
+.mod .num b{font-weight:bold;color:var(--ink)}
+.foot{margin-top:21px;font-size:13px;flex-wrap:wrap}
+.foot button{font-size:13px;padding:5px 0}
+#warning{padding:12px;text-align:center;background:#fff0d3;color:#834300;font-size:14px}
+#toast{position:fixed;z-index:5;opacity:0;pointer-events:none;color:white;background:var(--ink);left:50%;transform:translateX(-50%);bottom:30px;max-width:91%;width:max-content;font-size:14px;padding:10px 17px;border-radius:10px;transition:opacity .2s}
+#toast.show{opacity:1}
+dialog{color:inherit;border:none;border-radius:17px;padding:25px;width:min(92vw,470px);box-shadow:0 20px 90px #0e27262e}
+dialog::backdrop{background:#122c2b66}
+dialog[open]{max-height:90dvh}
+dialog .line:first-child{margin-bottom:12px}
+dialog .line button{padding:6px}
+dialog .small,dialog p{margin:12px 0}
+dialog .actions{justify-content:flex-end}
+dialog label{display:block;margin-top:18px;font-size:14px;color:var(--muted)}
+dialog.zoom{width:min(98vw,1150px)}
+.zoomView{overflow:auto;max-height:68vh;background:var(--pale);border-radius:8px}
+.zoomView svg{min-width:680px;width:100%}
+select,input,textarea{width:100%;padding:11px 14px;border:1px solid #bccfc6;border-radius:8px;background:white;min-width:0;margin-top:6px;font-size:16px}
+label small{display:block}
+select{color:var(--ink)}
+.strip{margin:21px 0;gap:15px;font-size:15px;justify-content:space-between}
+.strip .back{padding-left:0}
+.strip .line{gap:8px}
+.strip .tiny{display:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:28px;align-items:start}
+.paper,.sheet{background:#fff;border-radius:16px;min-width:0;border:1px solid var(--line);padding:30px 36px}
+.paper{min-height:400px;box-shadow:0 4px 18px #17333004}
+.paper .line{gap:5px}
+.paper .eyeline{font-size:15px}
+.tags{font-size:14px;gap:9px;color:var(--muted);flex-wrap:wrap}
+.tag{color:var(--green);background:var(--tint);padding:3px 9px;border-radius:6px;line-height:1.6;font-weight:600}
+.paper h1{font-size:22px;line-height:1.65;letter-spacing:0;margin:15px 0 20px;overflow-wrap:anywhere}
+.paper p,dialog p,.row{overflow-wrap:anywhere}
+.paper .qname{color:var(--muted);font-size:14px;margin-left:8px}
+.star{padding:8px}
+.plot{border:1px solid var(--line);position:relative;padding:11px 7px;background:#f6faf7;width:100%;margin:0 0 14px;display:block}
+.plot:hover{background:#f0f7f3}
+.plot svg:first-child{max-width:500px;margin:auto;width:100%}
+.plot .ico{position:absolute;top:9px;right:9px;color:var(--muted);width:17px}
+.code,.reference,.written{font:16px/1.72 Consolas,"Microsoft YaHei UI",monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;margin:14px 0 20px;tab-size:2}
+.code{background:#122f33;color:#f3fbfb;padding:15px 18px;counter-reset:line}
+.code span{display:block;padding-left:2.6em;position:relative}
+.code span:before{counter-increment:line;content:counter(line,decimal-leading-zero);position:absolute;left:0;color:#a0bcbb;font-size:.86em;line-height:2}
+.code b{color:#80dfc2;font-weight:500}
+.code em{color:#ffcd8c;font-style:normal}
+.answers{display:grid;gap:10px}
+.choice{justify-content:flex-start;text-align:left;padding:13px 17px;font-size:17px;font-weight:400;gap:15px;min-height:56px;border:1px solid #d2deda;line-height:1.55;overflow-wrap:anywhere}
+.choice:disabled{opacity:1}
+.choice:hover:enabled{background:#f5f9f7;border-color:#84ada3}
+.choice span:first-child{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f0f3f1;font:600 15px Consolas,monospace;color:#526967;flex:none}
+.choice.multi span:first-child{border-radius:6px}
+.choice span:nth-child(2){flex:1;min-width:0}
+.choice.on,.choice.right{border:1px solid var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#edf8f2;color:#064d40}
+.choice.on span:first-child,.choice.right span:first-child{background:var(--green);color:white}
+.choice.wrong{color:var(--red);background:#fff5ed;border-color:#ce7049;box-shadow:none}
+.choice.wrong span:first-child{background:var(--red)}
+.choice .flag{font-size:13px;font-weight:600}
+.reply{margin-top:16px}
+.reply textarea{min-height:185px;resize:vertical;font-family:Consolas,"Microsoft YaHei",monospace;line-height:1.65}
+.prompt,.summaryNote,.result{border-radius:10px;background:#fff6e3;padding:14px 18px;font-size:15px;margin-top:17px}
+.prompt strong{margin-right:10px;color:#84460b}
+.result{background:#edf6f1;font-size:16px;padding:21px;line-height:1.75;outline:0}
+.result.wrong{background:#fff4ec}
+.result.neutral{background:#f0f4f6}
+.result h3{color:var(--green)}
+.result.wrong h3{color:var(--red)}
+.result .outhead{align-items:baseline;flex-wrap:wrap;gap:4px}
+.result p{margin-top:10px}
+.result .reference,.written{background:#ffffffc4;padding:13px;line-height:1.7}
+.written{background:var(--pale)}
+.result .actions{margin-top:15px}
+.result strong{font-weight:600;margin-right:9px}
+.result .key{margin-top:14px}
+.control{border-top:1px solid var(--line);margin-top:25px;padding-top:20px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.control .primary{margin-left:auto}
+.control button:not(.primary){padding:7px 10px}
+.rail{position:sticky;top:24px}
+.sheet{padding:21px}
+.sheet .line{margin-bottom:9px}
+.meter{height:5px;background:#e6ede9;border-radius:6px;overflow:hidden}
+.meter span{display:block;background:var(--green);height:100%}
+.squares{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
+.squares button{height:auto;min-height:34px;padding:3px;font:15px Consolas,monospace;aspect-ratio:1;background:#f0f3f1;border-radius:7px}
+.squares .here{outline:2px solid #173a3a;outline-offset:1px}
+.good,.squares .good{background:#def1e7;color:#005542}
+.bad,.squares .bad,.no,.squares .no{background:#ffe7da;color:#9d3514}
+.help,.squares .help,.peek,.squares .peek,.pending,.squares .pending{background:#fff0cd;color:#824706}
+.yes,.squares .yes{background:#e3ebfa;color:#214e81}
+.legend{display:flex;gap:7px 13px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.sheet>.secondary{margin-top:22px;width:100%;font-size:15px}
+.rail>p{font-size:13px;margin:15px 3px}
+.review{max-width:900px;margin:36px auto}
+.titleRow{gap:7px;flex-wrap:wrap;margin-bottom:24px}
+.titleRow .actions{margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:16px 36px;margin:20px 0}
+.facts b{display:block;font:600 28px Consolas,monospace;line-height:1.4}
+.facts small{font-size:13px}
+.list{margin-top:24px;border-top:1px solid var(--line)}
+.entry{border-bottom:1px solid var(--line);gap:3px}
+.row{text-align:left;justify-content:flex-start;display:flex;flex:1;padding:15px 5px;gap:15px;min-width:0;border-radius:0;font-size:16px}
+.row>span:nth-child(2){flex:1;min-width:0}
+.row .label{font-size:13px;min-width:74px;text-align:center;border-radius:6px;padding:3px 5px}
+.row small{font-weight:400;display:block;margin-top:2px;font-size:13px}
+.empty{padding:67px 14px;text-align:center;background:white;border-radius:16px;border:1px solid var(--line)}
+.empty p{margin:14px auto 26px;max-width:30em}
+.empty>.ico{width:41px;height:41px;margin:0 auto 22px;color:var(--green)}
+.summaryNote{background:#eef3f0}
+.summaryNote p+p{margin-top:8px}
+@media(min-width:1400px){.paper h1{font-size:24px}.choice{font-size:18px}.paper{padding:34px 40px}.feature{min-height:355px}}
+@media(max-width:960px){
+ .layout{grid-template-columns:minmax(0,1fr) 225px;gap:16px}.sheet{padding:15px}.squares{gap:6px}.squares button{min-height:32px}
+ .paper{padding:23px}.modules{gap:0 22px}.mod{gap:11px}.mod .pic{width:42px;height:42px}.mod .sum strong{font-size:16px}.mod .sum small{font-size:12px}
+ .feature{min-height:295px}.feature h1{font-size:4.2vw}.feature .primary,.feature .secondary{min-width:auto;padding:11px 18px}
+}
+@media(max-width:780px){
+ .layout{display:block}.rail{display:none}.strip .tiny{display:flex}.strip>.muted{display:none}.wrap{width:92%}
+ .bar{height:64px}nav button{padding:7px;gap:4px}.wordmark{font-size:16px}
+ .modules{grid-template-columns:1fr}.feature .art{width:37%}.mod .sum small{font-size:13px}.mod{padding:13px 0;gap:15px}
+ .feature .actions{gap:8px}.feature .actions button{padding:10px 14px}
+}
+@media(max-width:640px){
+ .bar{gap:3px;height:60px}.long,nav .badge{display:none}
+ .wordmark{gap:6px;font-size:15px}.wordmark svg{width:28px;height:28px}
+ nav{gap:3px}nav button{font-size:13px;gap:3px;padding:6px 5px}nav .ico{width:16px}
+ .feature{min-height:0;padding:27px 0 22px}.feature .info{width:100%}
+ .feature h1{width:5.5em;line-height:1.27;letter-spacing:0;margin:11px 0 14px;font-size:clamp(27px,7.6vw,38px)}
+ .feature h1 span{display:block}
+ .feature .art{position:absolute;right:-2%;top:42px;width:53%;max-width:242px}
+ .eyebrow{font-size:12px;letter-spacing:1px}.eyebrow:before{width:15px}
+ .feature .actions{margin-top:18px}.feature .actions button{flex:1;font-size:15px;min-height:48px;padding:9px 4px}
+ .feature .primary .ico{margin-left:1px}.feature .resume{margin-top:8px}
+ .progressText{gap:9px;font-size:14px}.progressText b{font-size:17px}
+ .sect{padding:13px 0 2px}.sect h2,h2{font-size:19px}.mod{gap:10px}.mod .pic{height:39px;width:39px;border-radius:10px}
+ .mod .pic .ico{width:23px}.mod .sum small{font-size:12px}.mod .num{font-size:14px}
+ .foot{margin-top:15px;gap:0;font-size:12px}.review{margin-top:24px}.titleRow h1{font-size:24px}
+ .titleRow .actions{margin-top:7px;gap:7px}.primary,.secondary,.danger{font-size:15px;min-height:45px;padding:10px 16px}
+ .strip{margin:7px 0;gap:3px}.strip button{font-size:14px;padding:5px}.strip .line{gap:9px}
+ .paper{padding:17px 14px 19px;border-radius:12px}.paper h1{font-size:19px;line-height:1.62;margin:10px 0 15px}
+ .tags{font-size:13px;gap:6px}.paper .qname{font-size:12px;margin-left:2px}.tag{font-size:12px;padding:3px 6px}
+ .paper .star{font-size:0;gap:0;min-width:40px}
+ .choice{padding:12px 10px;font-size:16px;gap:10px;min-height:54px}.choice span:first-child{width:26px;height:26px}
+ .answers{gap:9px}.choice .flag{font-size:12px}.plot{padding:10px 0}.plot .ico{top:3px;right:3px;width:13px}
+ .control{gap:6px 3px;padding-top:14px;margin-top:18px}.control button:not(.primary){padding:6px 5px;font-size:13px}
+ .control .primary{padding:10px 13px;font-size:15px}.control .ico{display:none}
+ .code,.reference,.written{font-size:14px}.code{padding:12px 9px}.code span{padding-left:1.9em}
+ .result{font-size:15px;padding:14px}.result h3{font-size:17px}.result .actions{gap:7px}.prompt{font-size:14px}
+ .result .reference{padding:8px}.entry>.star{font-size:0;gap:0}
+ .row{font-size:15px;gap:9px}.row small{font-size:12px}.row .label{min-width:56px;font-size:12px}.row .ico{display:none}
+ .facts{gap:12px 23px}.facts b{font-size:24px}.small,.muted,small{font-size:13px}
+ dialog{padding:17px}.squares button{min-height:40px}
+}
+@media(max-width:380px){nav .ico,.mod>.ico{display:none}.wordmark{font-size:14px}.mod .pic{width:35px;height:35px}.mod .sum small{font-size:11px}.feature .art{top:51px}.control .primary{padding-inline:9px}.control button:not(.primary){padding-inline:4px}.mod .num{font-size:13px}.tags{gap:4px}.strip .line{gap:3px}.paper .qname{font-size:11px}.feature .actions button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tinyNote{display:none}.review .list>button.row{width:100%;border-bottom:1px solid var(--line)}.review .list>button.row .num{text-align:right}
+@media(max-width:780px){.tinyNote{display:block;margin:16px auto;font-size:12px}}
+.givens{padding-left:1.3em;margin:0 0 20px;line-height:1.75;font-size:16px;overflow-wrap:anywhere}
+.givens li+li{margin-top:7px}.givens li::marker{color:var(--green)}
+.criteria{margin:18px 0 0;min-width:0;border:0;padding:0}
+.criteria legend{font-weight:bold;padding:0 0 7px}
+.criteria label{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px solid #24464126;font-size:.95em;cursor:pointer}
+.criteria input{width:18px;height:18px;margin-top:.25em;flex:none;accent-color:var(--green);cursor:pointer}
+.criteria span{min-width:0;overflow-wrap:anywhere}
+.reference{white-space:normal;counter-reset:answerLine}
+.reference>span{position:relative;display:block;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.7em;padding-left:3.7em;text-indent:-1.35em}
+.reference>span:before{counter-increment:answerLine;content:counter(answerLine,decimal-leading-zero);position:absolute;left:0;top:0;text-indent:0;font:13px/2.1 Consolas,monospace;color:#526c68}
+.code span{padding-left:3.75em;text-indent:-1.3em}
+.code span:before{text-indent:0}
+.pendingList{margin:24px 0 10px}.pendingList p{margin:6px 0}
+@media(max-width:640px){.givens{font-size:15px}.reference>span,.code span{padding-left:3em;text-indent:-1.25em}.reference>span:before{font:12px/1.99 Consolas,monospace}.criteria label{padding-block:10px}}
+
+
+/* Catalog */
+.feature{min-height:270px;padding:22px 0}.art{width:38%}
+.feature h1{font-size:clamp(32px,4vw,48px)}
+.feature .actions{margin-top:20px}
+.featured,.group,.bookActions,.readerHead,.readerTabs,.readerFoot,.stepsNav,.runhead,.overline,.studyBar,.substitution,.termIntro,.zoomButtons,.sortCycle,.stepList button,.pickControls{display:flex;align-items:center;gap:10px}
+.featured{background:#e2eee8;padding:10px 15px 10px 19px;border-radius:12px;gap:13px}
+.group{color:#0d5147}.group strong{font-size:17px}
+.setPick{font-weight:500;gap:0;color:#325b53;border-left:1px solid #aeccc1;border-radius:0;min-height:24px;padding:3px 14px}
+.setPick:hover,.quick:hover{background:#d5e6df}
+.quick{margin-left:auto;color:#005747}
+.quick b{font:600 14px Consolas,monospace;color:#90461b;border:1px solid #edc79e;background:#fff7ea;border-radius:5px;padding:2px 6px}
+.sect{border:0;padding:22px 0 7px}
+.switch{display:inline-flex;gap:5px;align-items:center}
+.switch button,.sect .switch button{color:#607471;padding:7px 14px;font-size:15px;border-radius:8px}
+.switch .chosen,.sect .switch .chosen{background:#173c39;color:white}
+.types .mod{padding-block:13px;gap:13px}
+.types .pic{width:40px;height:40px;border-radius:11px;background:#e4efe9}
+.types .pic svg{width:22px;height:22px}
+.types .sum strong{font-size:17px}
+.types button:last-child .pic{background:#f7e9d8;color:#864819}
+.directory{width:min(94vw,640px)}
+.pickControls{justify-content:space-between;margin:12px 0}
+.pickControls .primary{font-size:14px;min-height:42px;padding:8px 14px}
+.picklist{max-height:56dvh;overflow:auto;overscroll-behavior:contain}
+.pickRow{display:flex;justify-content:flex-start;text-align:left;width:100%;padding:13px 5px;border-bottom:1px solid var(--line);border-radius:0;font-size:16px;line-height:1.45;gap:12px}
+.pickRow b,.noteRow .mono{font:600 14px Consolas,monospace;color:var(--green)}
+.pickRow small{margin-left:auto;white-space:nowrap;font-size:13px}
+.packs{width:100%;background:var(--pale);border-radius:10px;padding:4px}.packs button{flex:1;padding-inline:4px}
+.bookActions{justify-content:space-between;flex-wrap:wrap;margin-bottom:15px}
+.bookActions>div+div button{color:var(--green)}
+.shared{margin-top:7px}.noteRow .row{align-items:flex-start}
+.noteRow .mono{padding-top:4px}.noteRow .link{white-space:nowrap}
+.noteRow small{font-size:13px;margin-top:6px;line-height:1.7}
+.noteRow .row>span:nth-child(2){font-weight:600}
+/* In-place question support */
+.studyBar{position:sticky;top:0;background:white;z-index:3;border-bottom:1px solid var(--line);padding-block:8px;margin:4px 0;gap:5px}
+.studyBar button{font-size:14px;min-height:40px;padding:7px 12px;color:var(--green)}
+.studyBar .guideStart{background:var(--tint)}
+.studyBar .guideStart:before{content:'';border:5px solid transparent;border-left:8px solid var(--green);border-right:0}
+.studyBar .pull{margin-left:auto}
+.pin{display:block;width:100%;border:1px solid var(--line);margin-top:14px;background:white;padding:6px 8px 9px}
+.pin svg:first-child{width:100%}.pin span{color:var(--green);display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px}
+.pin .ico{width:15px}
+.rail{max-height:calc(100dvh - 42px);overflow-y:auto;scrollbar-width:thin;padding:3px}
+.result{scroll-margin-top:63px}
+.copy{color:var(--green);min-height:36px;padding:5px 10px;font-size:13px;border:1px solid #bad3c9}
+.code,.reference{white-space:normal}
+.code .logical,.reference .logical{display:block;white-space:pre-wrap}
+.lex{display:inline;min-height:0;vertical-align:baseline;border-radius:3px;line-height:inherit;text-indent:0;font:inherit;color:#025b53;padding:0;overflow-wrap:anywhere;user-select:text;text-decoration:underline;text-decoration-color:#689e9a80;text-underline-offset:3px;text-decoration-style:dotted}
+.code .lex{color:#c8f3e9;text-decoration-color:#a1c9c580}
+.lex:hover,.lex:focus-visible,.lex.isWord,.code .lex:hover,.code .lex:focus-visible{color:#172c2b;background:#ffdaa6}
+.code .logical.lit{background:#254f50}.code .lit .lex{color:#fff2cf}.code .lit .lex:hover{color:var(--ink)}
+.reference .logical.lit{background:#e1f0e7}
+.plainCode{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin-block:10px;padding:10px 14px;background:#eef5f0;border-radius:8px;font:15px/1.7 Consolas,"Microsoft YaHei",monospace}
+.reading{overflow:hidden;scrollbar-gutter:stable}
+#reader{padding:0;width:min(1100px,95vw);overflow:hidden;max-height:94dvh;box-shadow:0 24px 120px #05181942}
+#reader[open]{display:flex;flex-direction:column}
+#reader::backdrop{background:#0b26296e;backdrop-filter:blur(3px)}
+.readerHead,.readerTabs,.readerFoot{padding:0 27px;flex:none;justify-content:space-between}
+.readerHead{padding-top:17px}
+.readerHead>div{display:flex;gap:13px;align-items:center}
+.readerHead .mono{font-weight:600;color:var(--green);background:var(--tint);padding:4px 9px;border-radius:7px}
+.readerHead h2{font-size:20px}
+.dismiss{min-width:42px;padding:5px}
+.readerTabs{justify-content:flex-start;border-bottom:1px solid var(--line);margin-top:9px;gap:21px}
+.readerTabs button{border-bottom:3px solid transparent;border-radius:0;padding:9px 3px 10px;color:var(--muted);font-size:15px}
+.readerTabs .selected{color:var(--green);border-color:var(--green)}
+.readerBody{padding:24px 28px;min-height:0;overflow:auto;overscroll-behavior:contain}
+.readerFoot{border-top:1px solid var(--line);padding-block:7px}
+.readerFoot small{font-size:13px}.quiet{color:var(--green)}
+.walk,.paramGrid,.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.walkLeft,.walkRight,.paramSource,.sideReference,.factsPanel{min-width:0}
+.walkLeft,.factsPanel{position:sticky;top:0;max-height:62dvh;overflow:auto}
+.runhead{justify-content:space-between;gap:5px;margin-bottom:14px}
+.runhead b{font-size:19px}.runhead b small{font-weight:400}
+.runhead>span{color:#a14917;font-size:14px;font-weight:600}
+.graphic{background:#f4f8f5;border:1px solid #d6e4dc;border-radius:14px;overflow:hidden}
+.graphic svg{width:100%;display:block}
+.drawingCaption{font-size:13px;text-align:center;color:#4e6865;margin:6px}
+.holes{position:relative}
+.holes button{position:absolute;transform:translate(-50%,-50%);border-radius:100%;font:600 clamp(16px,1.6vw,21px) Consolas,monospace;width:12%;min-height:0;aspect-ratio:1;padding:0;background:white;border:2px solid #9dbeb4;color:#264d48}
+.holes .activeHole{color:white;background:#b34e1d;border:3px solid #fff3dd;box-shadow:0 0 0 2px #d46729,0 3px 10px #be5b1b31}
+.holes .pastHole{background:#006357;border-color:#006357;color:white}
+.stepsNav{gap:6px;padding-block:12px;justify-content:space-between}
+.stepsNav button{padding:7px 13px;min-height:39px;border:1px solid var(--line);background:white;flex:1;font-size:14px;white-space:nowrap}
+.stepsNav button:hover:enabled{background:#e1eee8;color:var(--green)}
+.stepsNav .play{background:var(--green);color:white;border-color:var(--green)}
+.stepsNav .reset{border:0;color:var(--muted);flex:0}
+.stepsNav span{font-size:14px;text-align:center;min-width:80px}
+.equation,.reason,.substitution{padding:14px 17px;background:#ebf4ef;border-radius:11px}
+.equation{font:15px/1.75 Consolas,"Microsoft YaHei",monospace}
+.equation b{display:block;padding:3px 0;font-size:17px;color:#005448}
+.guess{color:#8b4117;background:#fff4e4;margin-top:8px;width:100%;min-height:38px}
+.overline{font-size:14px;color:var(--muted);padding:4px 0 7px}
+.liveCode{position:relative;max-height:34dvh;overflow:auto;margin:6px 0 12px;padding:15px 9px;font-size:15px;line-height:1.94}
+.liveCode .logical{border-left:3px solid transparent}
+.liveCode .logical.lit{border-left-color:#f4a95c}
+.liveCode .logical:before{left:7px;line-height:2.25}
+.readerBody .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chips .lex{font:15px/1.2 Consolas,monospace;background:#edf4f0;color:#105c53;border-radius:7px;min-height:36px;padding:6px 12px;text-decoration:none}
+.chips .lex:hover,.chips .lex.isWord{background:#ffdfa9;color:var(--ink)}
+.reason{margin-top:16px;background:#f5f6f2}
+.reason p,.substitution p,#explain p{font-size:15px;line-height:1.75;margin:5px 0}
+#explain{padding:18px;border:1px solid var(--line);border-radius:12px;position:sticky;top:0;background:#fff}
+.termIntro{margin-bottom:12px;flex-wrap:wrap}.termIntro span{background:#173e3c;color:#ecfcf6;border-radius:7px;padding:5px 11px;font:600 19px/1.4 Consolas,monospace}
+.substitution{display:block;margin:15px 0}
+.substitution b{font-size:14px;color:var(--green)}
+.trap b{color:#9a4c1c}
+.paramSource .reference,.sideReference .reference{font-size:15px;background:#f4f8f5;padding:14px 10px;line-height:1.9}
+.paramSource .reference>span,.sideReference .reference>span{min-height:1.9em}
+.stepList{display:grid;gap:6px}
+.stepList button{justify-content:flex-start;padding:9px 13px;gap:11px;text-align:left}
+.stepList span{font:15px Consolas,monospace;opacity:.8}
+.activeStep{background:#e1eee8;color:var(--green)}
+.sortCycle,.stages{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.sortCycle span{padding:4px 7px;background:var(--tint);border-radius:5px}
+.stages{padding:16px;margin:0}.stages button{flex-direction:column;flex:1;gap:4px}
+.stages b{font:600 24px Consolas,monospace}
+.stages .phase,.sortCycle .now{background:var(--green);color:white}
+.questionPlot{overflow:auto;border-radius:10px;background:#f2f8f4;border:1px solid var(--line)}
+.questionPlot svg{display:block;max-width:none;margin:auto}
+.zoomButtons{justify-content:center;gap:8px;margin-top:8px}
+.zoomButtons button{min-width:42px;color:var(--green);background:var(--pale)}
+.adjust{font-size:18px}
+.compare:not(.dual){max-width:720px;margin:auto}
+.compare:not(.dual) .factsPanel{max-height:none;position:static}
+.factsPanel p{font-size:16px;line-height:1.8}
+@media(max-width:960px){.walk,.paramGrid,.dual{gap:16px}.readerBody{padding:18px}.liveCode{font-size:14px}.stepsNav button{padding-inline:8px}.equation{font-size:14px}}
+@media(max-width:780px){.feature{min-height:250px}.readerHead,.readerTabs,.readerFoot{padding-inline:15px}
+ .walk,.paramGrid,.dual{grid-template-columns:minmax(0,1fr);gap:14px}.walkLeft,.factsPanel,#explain{position:static;max-height:none;overflow:visible}
+ .readerBody{padding:15px}.walkLeft{position:relative}.readerTabs{gap:13px}
+ .liveCode{max-height:none}.readerHead{padding-top:10px}.readerHead h2{font-size:17px}
+ .readerHead .mono{font-size:13px;padding:3px 6px}.readerTabs button{font-size:14px;white-space:nowrap}
+ #reader{width:min(100vw,580px);border-radius:14px;max-height:98dvh}
+ .readerFoot{padding-block:3px}.readerFoot small{font-size:11px}.readerFoot button{white-space:nowrap;font-size:13px}
+ #explain{padding:13px}.paramSource .reference{max-height:33dvh;overflow:auto;font-size:14px}
+ .chips .lex{min-height:37px}.studyBar .pull{padding-inline:6px}
+ .readerBody .chips{gap:6px}.termIntro{margin-bottom:6px}
+ .runhead{margin-bottom:9px}.runhead b{font-size:17px}.runhead>span{font-size:13px}
+ .reason,.equation{padding:10px 12px}.equation b{font-size:15px}
+ .switch button,.sect .switch button{font-size:14px;padding:6px 10px}
+ .pickRow{gap:7px;font-size:15px}.pickRow small{font-size:12px}.pickRow .ico{display:none}
+ .packs button{padding:6px 2px;font-size:13px}.shared,.noteRow small{font-size:12px}
+ .noteRow .link{padding-inline:6px}.bookActions{gap:4px}.bookActions>div+div button{padding-inline:6px}
+}
+@media(max-width:640px){.feature{min-height:0}.art{top:37px!important}
+ .feature h1{font-size:clamp(27px,7.6vw,38px)}.featured{padding:9px;display:grid;grid-template-columns:auto 1fr;gap:2px 6px}
+ .featured .group{gap:5px;padding-left:5px}.group .ico{width:16px}.group strong{font-size:14px}
+ .setPick{padding-inline:4px;border:0;font-size:13px;justify-self:end;gap:2px;min-height:36px}
+ .setPick .ico{width:14px}.quick{width:100%;grid-column:1/-1;border-top:1px solid #c4dbd0;border-radius:0;justify-content:flex-start;padding:8px 6px 3px}.quick .ico{margin-left:auto}
+ .types .mod{padding:10px 0;gap:10px}.types .pic{width:33px;height:33px}.types .sum strong{font-size:15px}
+ .studyBar{gap:0}.studyBar button{padding-inline:7px;font-size:13px}.studyBar .guideStart:before{display:none}
+ .readerTabs{justify-content:space-between;gap:2px;margin-top:2px}.readerTabs button{font-size:13px}
+ .readerHead>div{gap:8px}.readerBody{padding:12px}.stepsNav{padding-block:9px}.stepsNav button{font-size:13px}
+ .readerHead{padding-inline:12px}.readerFoot{padding-inline:10px}.readerFoot .quiet{padding:5px}
+ .liveCode{padding:10px 6px;font-size:13px}.liveCode .logical:before{left:2px}
+ .studyBar .pull{padding-inline:5px}.paper .tags{font-size:12px}
+ .walkRight{min-width:0}.picklist{max-height:54dvh}
+ .bookActions{display:block}.bookActions>div+div{float:none}
+}
+@media(max-width:370px){.studyBar button{font-size:12px;padding-inline:5px}.studyBar .pull{padding-inline:3px}.paper .qname{display:none}
+ .equation{font-size:13px}.equation b{font-size:14px}.readerBody{padding:10px}.readerFoot small{font-size:10px}.readerFoot{gap:4px}
+ .sect .switch button{font-size:13px;padding-inline:8px}.sect>button{font-size:12px;padding-left:3px}.featured{padding:6px}
+ .setPick{font-size:12px}.stepsNav button{padding-inline:5px}.readerHead h2{font-size:16px}
+}
+.packOpen{display:flex;gap:14px;align-items:center;padding:0;color:inherit}
+.packOpen:hover{background:#d5e6df}.setPick{display:inline-flex;align-items:center}
+@media(max-width:760px){.packOpen{grid-column:1/-1;justify-content:space-between;gap:2px}}
+
+.directory li{overflow-wrap:anywhere;margin:7px 0}
+
+
+.originalOptions{padding-inline-start:24px;line-height:1.7;overflow-wrap:anywhere}.originalOptions li{margin:9px 0}
+.scan{display:block;max-width:100%;margin:0 auto;background:#fff;border-radius:6px;object-fit:contain}
+.plot .scan{width:auto;max-height:390px}.plot .stack{width:100%;max-width:650px}.pin .scan{max-height:220px}
+.questionPlot .scan{width:100%;max-width:none;border-radius:0}.questionPlot{max-height:49dvh;background:#fff}
+.questionPlot:has(.pendant){max-width:430px;margin:auto}.factsPanel .questionPlot:has(.pendant){max-height:50dvh}
+.sourceLine{color:#607773;font-size:13px;line-height:1.7;margin-top:12px}
+.parts{display:grid;gap:9px}.parts label,.fieldReply{display:flex;align-items:center;gap:11px;min-width:0}.parts label input,.parts label textarea{margin:0;min-width:0;width:100%}.parts label textarea{min-height:75px;resize:vertical;font-size:15px}
+.fieldName{white-space:nowrap;color:#4a6461;font-size:14px;flex-shrink:0}.fieldReply span:nth-child(2){overflow-wrap:anywhere}.fieldReply b{margin-left:auto;font-size:13px;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.miniMix{color:#155648;padding:6px 12px;border-left:1px solid #b3cfc4;border-radius:0}
+.jumpSteps{display:flex;gap:4px;justify-content:space-between;margin-top:12px}
+.jumpSteps button{flex:1;padding:6px;border-radius:7px;font-size:14px;color:#4b6c62;background:#eff4f0}
+.jumpSteps .now{background:#21584c;color:white}
+.equation b{display:block;margin:4px 0}
+.powerFlow{padding:20px;display:grid;grid-template-columns:70% 30%;gap:10px 0;text-align:center}
+.powerFlow>b,.powerFlow>.lex{grid-column:1/-1}.powerFlow div{grid-column:1;background:#e4eae6;border-radius:5px;padding:10px}.powerFlow .energized{background:#d7e9de}
+.powerFlow span{grid-column:2;grid-row:2/5;align-self:center;color:#96420c;font-weight:600}
+.rail{max-height:calc(100dvh - 35px);overflow:auto}
+.noteRow .mono,.pickRow b,.readerHead .mono{white-space:nowrap}
+.paper h1{white-space:normal}
+.feature .actions{flex-wrap:wrap}
+@media(max-width:780px){
+ .featured{display:grid;grid-template-columns:auto 1fr;gap:3px 4px}
+ .featured .packOpen{grid-column:1/-1;justify-content:space-between}
+ .featured .quick{grid-column:1;white-space:nowrap;font-size:13px;padding:7px 3px;gap:5px;border-top:0}
+ .quick b{font-size:13px}.quick .ico{display:none}
+ .miniMix{font-size:13px;padding:6px 5px;justify-self:end}
+ .parts label{gap:7px}.parts .fieldName{font-size:12px}
+ .feature .actions button{padding:9px 11px;font-size:14px;min-height:42px}
+ .feature .actions{gap:7px}
+ .readerHead .mono{font-size:13px}
+ .liveCode{max-height:44dvh}.sourceLine{font-size:12px}
+ .plot .scan{max-height:350px}
+ .noteRow .row{gap:7px}.noteRow .mono{font-size:12px}
+ .pickRow{gap:6px}.pickRow>span{font-size:14px;overflow-wrap:anywhere}.pickRow b{font-size:12px}
+}
+@media(max-width:520px){
+ .feature .actions{display:grid;grid-template-columns:1fr 1fr}
+ .feature .actions .primary{grid-column:1/-1}
+ .feature .actions button{padding-inline:6px}
+ .feature .info{width:100%}.jumpSteps button{font-size:13px;padding:6px 3px}
+ .readerHead h2{overflow-wrap:anywhere}.paper h1{font-size:18px}
+}
+
+@media(max-width:780px){.feature .art{right:0}.jumpSteps button{font-size:12px;padding-inline:2px}}
+.plot .zoomNote{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--green)}
+.plot .zoomNote .ico{position:static;width:16px;height:16px;margin:0;color:inherit}
+.signalState{margin-left:12px;white-space:nowrap;display:inline-block}
+@media(max-width:400px){.signalState{display:block;margin-left:0}}
+
+
+.filmList,.filmSmall{background:#075f55;color:white;font-weight:650;white-space:nowrap}
+.filmList:hover,.filmSmall:hover{background:#02493f;color:white}
+button.filmList span{font-size:11px;color:#ffca84}
+.studyBar{flex-wrap:wrap}
+.studyBar button.filmSmall,.solutionHead .filmSmall{min-height:35px;font-size:14px;padding:6px 10px;color:white;background:#096759}
+.solutionHead{flex-wrap:wrap;gap:8px}.solutionHead .filmSmall{margin-left:auto}
+.filmEntry{display:flex;justify-content:space-between;text-align:left;width:100%;padding:16px 4px;border-radius:0;border-bottom:1px solid var(--line);gap:10px}
+.filmEntry .duration,.clock{font:14px Consolas,monospace;font-variant-numeric:tabular-nums}
+.filmEntry strong{flex:1}
+#cinema{border:0;padding:0;width:min(96vw,1480px);max-width:100%;max-height:96dvh;overflow:auto;background:#f9fbfa;color:var(--ink);box-shadow:0 16px 100px #06242b66}
+#cinema::backdrop{background:#041a22bd;backdrop-filter:blur(6px)}
+body:has(#cinema[open]){overflow:hidden}
+#cinema.expanded{width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+.studio{background:#f9fbfa;padding:0 22px 12px}
+.studio:fullscreen{overflow:auto;display:flex;flex-direction:column;justify-content:safe center;padding-inline:2.5vw}
+.filmHead,.filmFoot,.transport,.filmJump,.trackHead,.filmStatus{display:flex;align-items:center;gap:11px}
+.filmHead{min-height:68px}.filmHead h2{font-size:21px;letter-spacing:.03em;line-height:1.3}
+.filmHead button{margin-left:auto;padding:8px}.modeLabel{color:#647673;font-size:13px}
+.projection{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(386px,1fr);gap:18px}
+.screenBox,.trackBox{min-width:0;position:relative}
+.filmFrame{position:relative;background:#092536;border-radius:12px 12px 0 0;overflow:hidden}
+.filmFrame video{display:block;width:100%;aspect-ratio:16/9;cursor:pointer}
+.safeBar{display:none}.masked .safeBar{position:absolute;bottom:0;inset-inline:0;height:16%;pointer-events:none;background:#092536;color:#f4fffd;display:grid;place-items:center;font-size:15px}
+.player{padding:3px 13px 9px;color:#fff;background:#092536;border-radius:0 0 12px 12px}
+.player input{accent-color:#49e4d0;cursor:pointer}.player .scrub{display:block;width:100%;height:22px;padding:0;background:none;margin:0;border:0}
+.transport{gap:5px;flex-wrap:wrap}
+.transport button,.transport select,.single{display:inline-flex;align-items:center;font-size:14px;color:white;background:none;border:none;padding:5px 9px;min-height:36px;cursor:pointer;white-space:nowrap}
+.transport button:hover,.transport select{background:#274352;border-radius:7px}.transport [data-film=play]{background:#aaf3de;color:#10353b;min-width:65px;font-weight:700}
+.transport select{width:auto}.transport option{color:var(--ink);background:#fff}.single{margin-left:auto;gap:5px}.single input{width:17px;height:17px;margin:0}
+.clock{padding-inline:7px;white-space:nowrap}
+.filmStatus{padding:12px 0;color:#144b47;gap:5px 18px;flex-wrap:wrap;min-height:63px}.filmStatus span{font-size:14px;color:#325351;overflow-wrap:anywhere}
+.filmJump{gap:5px;flex-wrap:wrap}.filmJump button{flex:1;background:#e3ede9;min-height:39px;white-space:nowrap;padding:5px 8px;font-size:14px}.filmJump button.on{background:#09675a;color:#fff}
+.trackBox{display:flex;flex-direction:column;border-radius:13px;overflow:hidden;border:1px solid #cfddd8;background:white}
+.trackHead{padding:10px 13px;border-bottom:1px solid #e1e9e6;min-height:50px;font-size:13px;color:#58716c;flex-wrap:wrap}
+.trackHead strong{color:#083e3b;font-size:15px}.trackHead button{margin-left:auto;min-height:30px;color:#086255;padding:2px 9px;background:#e7f2ee}
+.cueList{position:relative;overflow:auto;flex:1 1 0;height:0;min-height:170px;padding:6px 0;overscroll-behavior:contain;scrollbar-width:thin}
+.cueLine{cursor:pointer;display:grid;grid-template-columns:48px 1fr;align-items:center;min-height:40px;font-size:14px;line-height:1.55;padding:4px 8px 4px 0;color:#314d4d;border-left:4px solid transparent}
+.cueLine:hover{background:#edf3ee}
+.cueLine.running{background:#d2f3e8;border-color:#00715e;color:#00473b;font-weight:700}
+.cueN{color:#708984;padding:3px;min-height:32px;border-radius:4px;font:13px Consolas,monospace}
+.cueLine.running .cueN{color:#006254;font-weight:700}.cueLine.running .cueN:before{content:'▶';font-size:10px;margin-right:-4px}
+.cueLine .statement{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.cueLine .logical{position:static;display:inline;padding:0;line-height:1.65;font:14px/1.65 Consolas,monospace;white-space:pre-wrap;color:inherit;text-indent:0}
+.cueLine .logical:before{display:none}
+.cueLine .lex{padding:2px 0;min-height:0;text-decoration:underline dotted #86aaa5;text-underline-offset:4px;white-space:normal;overflow-wrap:anywhere;font:inherit;background:none;color:inherit;border:0}
+.cueLine .lex:is(:hover,:focus-visible){background:#ffe0a8;color:#63360d}
+.termNote{background:#fff7e9;padding:13px 16px;font-size:14px;max-height:220px;overflow:auto;border-top:1px solid #f2d6a9}
+.termNote p{margin:5px 0}.termNote b,.termNote strong{color:#813e0f}.termNote .detail{color:#075f55;font-weight:600}
+.termNote button{float:right;min-height:28px;padding:0 6px;font-size:22px}
+.revealBox{padding:10px}.revealBox button{width:100%;background:#e8f2eb;color:#075e51}
+.filmFoot{justify-content:space-between;flex-wrap:wrap;gap:0 15px;color:#5b716f;font-size:13px;margin-top:15px}
+#cinema [hidden]{display:none}
+@media(max-width:1050px){.featured{flex-wrap:wrap;gap:6px}.featured .packOpen{flex:1}.featured .setPick{display:none}
+.projection{grid-template-columns:minmax(0,1.22fr) minmax(316px,1fr);gap:10px}
+.studio{padding-inline:13px}.filmJump button{font-size:13px;padding:5px}.transport{gap:2px}.transport button,.single,.transport select{padding:4px 6px}.clock{font-size:12px;padding:0 4px}}
+@media(max-width:820px) and (orientation:portrait),(max-width:700px){
+ #cinema{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+ .projection{display:block}.studio,.studio:fullscreen{padding:0 11px 10px}
+ .filmHead{min-height:53px;gap:6px}.filmHead h2{font-size:17px}.modeLabel{display:none}
+ .trackBox{margin-top:12px}.cueList{flex:0 0 auto;height:clamp(215px,35dvh,440px)}
+ .filmStatus{padding:9px 0;line-height:1.35;display:grid;gap:4px;font-size:14px;min-height:52px}.filmStatus span{font-size:13px}
+ .filmJump{gap:3px}.filmJump button{padding:5px 2px;font-size:12px;min-height:36px}
+ .player{padding:0 6px 6px}.transport{justify-content:space-between;gap:0}
+ .transport button,.single,.transport select{font-size:13px;padding:3px 5px;min-height:34px}.single{margin:0;gap:3px}
+ .transport [data-film=play]{min-width:47px}.single input{width:15px;height:15px}
+ .clock{position:absolute;top:4px;right:4px;background:#092536;line-height:14px;font-size:11px;color:#fff}
+ .trackHead{padding:6px 9px;min-height:40px}.cueLine{grid-template-columns:41px 1fr;padding-right:5px;min-height:43px}.cueLine .logical{font-size:13px}
+ .cueLine .lex{padding:5px 0}.filmFoot{font-size:12px}
+ .termNote:not([hidden]){position:absolute;inset:auto 0 0;max-height:74%;box-shadow:0 -6px 14px #1d403126;z-index:2}
+ .studyBar button.filmSmall{font-size:12px;padding:4px 7px}
+ .featured .filmList{grid-column:2;grid-row:2;min-height:37px;font-size:13px;padding:5px}
+ .featured .miniMix{grid-column:1/-1;padding:5px;min-height:34px}
+}
+@media(max-width:360px){.filmHead h2{font-size:15px}.filmJump button{font-size:11px}.clock{font-size:10px}.studyBar{gap:3px}}
+
+
+@media(max-width:820px) and (orientation:portrait),(max-width:700px){
+ .featured{display:grid;grid-template-columns:1fr 1.12fr;gap:4px;padding:8px}
+ .featured .packOpen,.featured .miniMix,.featured .quick,.featured .filmList{margin:0;justify-content:center;width:100%;min-width:0;padding:4px 1px;min-height:38px;border:0;white-space:nowrap;gap:4px;font-size:13px}
+ .featured .packOpen{grid-column:1;grid-row:1}.featured .miniMix{grid-column:2;grid-row:1}
+ .featured .quick{grid-column:1;grid-row:2}.featured .quick .ico{display:none}
+ .featured .filmList{grid-column:2;grid-row:2}
+ .clock{top:5%;right:3%;font-size:11px;background:#0a293aee;border-radius:4px;padding:2px 5px;pointer-events:none}
+}
+@media(max-width:360px){.featured .quick b{font-size:11px;padding:2px}.filmHead .tag{font-size:11px}}
+.masked.pendant .filmFrame:before,.masked.pendant .filmFrame:after{position:absolute;content:"";width:23%;height:9%;top:12.5%;background:#0b2d3e;color:white;border-radius:5px;pointer-events:none}
+.masked.pendant .filmFrame:before{left:9.6%}.masked.pendant .filmFrame:after{right:9.6%}
+.masked.pendant .filmFrame:before{content:"观察构件";display:grid;place-items:center;font-size:clamp(10px,1.1vw,16px)}
+.masked.pendant .filmFrame:after{content:"看高亮位置";display:grid;place-items:center;font-size:clamp(10px,1.1vw,16px)}
+@media(max-height:600px) and (orientation:landscape){
+ .studio{padding:0 8px 5px}.filmHead{min-height:38px}.filmHead h2{font-size:16px}
+ .filmFoot{display:none}.projection{grid-template-columns:1.38fr 1fr;gap:6px}.screenBox{min-width:0}
+ .trackBox{margin-top:0}.cueList{flex:1 1 0;min-height:135px}.filmFrame video{max-height:60dvh;object-fit:contain}
+ .transport button,.transport select,.single{padding:3px;font-size:12px}.clock{display:none}
+ .filmStatus{min-height:39px;padding:3px 0}.filmStatus span,.filmJump button{font-size:12px}
+}
+
+
+.cueSummary{padding:16px 18px;margin:12px;border-radius:10px;background:#f0f6f3;color:#385754;line-height:1.7;font-size:15px}
+.cueSummary strong{display:block;color:#006457;font-size:14px;margin-bottom:4px}
+.trackBox:has(.termNote:not([hidden])) .cueSummary{display:none}
+.studio:is(.pendant,.power) .cueLine{min-height:54px;font-size:16px}
+.studio.route .cueLine{min-height:70px;border-bottom:1px solid #e2ece9}
+@media(max-width:1050px){.cueSummary{margin:6px;padding:9px;font-size:13px}}
+@media(max-width:820px) and (orientation:portrait),(max-width:700px){
+ .player{position:relative}.player .scrub{width:calc(100% - 91px)}
+ .clock{top:7px;right:8px;padding:0;background:none;font-size:11px}
+ .cueSummary{display:none}.studio:is(.pendant,.power) .cueLine{min-height:44px;font-size:15px}
+ .studio.route .cueLine{min-height:58px}
+}
+
+
+.filmNotice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#032c35ee;color:white;padding:9px 16px;border-radius:10px;width:max-content;max-width:85%;font:500 14px/1.5 system-ui,sans-serif;pointer-events:none;text-align:center;box-shadow:0 3px 16px #001b2590}
+#cinema{overscroll-behavior:contain}
+@media(max-width:700px){.filmHead{padding-top:env(safe-area-inset-top)}.studio{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="wordmark" data-do="home" aria-label="练习室首页"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#006457"/><path d="M8 26h12m-7-1 6-9-4-6h10v5" fill="none" stroke="white" stroke-width="3"/><circle cx="19" cy="16" r="3.4" fill="#006457" stroke="white" stroke-width="2"/><path d="m22 18 3-4 3 4" fill="none" stroke="#ffc07d" stroke-width="2"/></svg><span>机器人<span class="long">编程</span>练习室</span></button>
+<nav aria-label="学习工具" id="toolbar"></nav>
+</div></header>
+<div id="warning" hidden role="status">浏览器未能保存进度。可继续练习，请在刷新或关闭前到错题本手动备份。</div>
+<main id="app" class="wrap" tabindex="-1"></main>
+<div id="toast" role="status"></div>
+<dialog id="box" aria-labelledby="modalTitle"></dialog>
+<dialog id="reader" aria-labelledby="readerTitle"></dialog>
+<dialog id="cinema" aria-labelledby="movieTitle"></dialog>
+<template id="arm"><svg viewBox="0 0 490 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#b1c3bd"/></pattern>
+ <g id="pivot" stroke="#123f41" stroke-width="1.8"><circle r="26" fill="#eff4ef"/><circle r="20" fill="#dbe9e2"/><circle r="14" fill="#f9fbf8"/><circle r="6" fill="#205151"/><path d="M-17 0h34M0 -17v34" stroke="#6d938e" stroke-width="1" stroke-dasharray="3 4"/></g>
+ <g id="reg" stroke="#739b94"><path d="M-5 0h10M0 -5v10"/></g>
+</defs>
+<rect x="13" y="20" width="462" height="253" fill="url(#dots)" opacity=".7"/>
+<g stroke="#83a8a2" stroke-width="1.1">
+ <path d="M48 246h389M151 32v239M226 18v123M226 55h161v197M42 108h385" stroke-dasharray="6 6"/>
+ <path d="M66 189A150 150 0 0 1 250 33M291 30a173 173 0 0 1 91 121" stroke-dasharray="2 5"/>
+ <path d="M67 230h-8v-123h8m-8 59h7M375 265h44m-22-5v10"/>
+</g>
+<use href="#reg" x="59" y="108"/><use href="#reg" x="226" y="108"/><use href="#reg" x="387" y="246"/>
+<ellipse cx="155" cy="247" rx="101" ry="8" fill="#e1ebe5"/>
+<g stroke="#123f41" stroke-width="2.2">
+ <path d="M90 245v-12l11-7h96l13 7v12Z" fill="#91b6ad"/><path d="M102 226v-20l12-13h72l11 13v20Z" fill="#d7e8df"/>
+ <path d="M103 206h95m-95 10h93m-105 17h117M113 194l10-44 45-4 18 48Z" fill="#f7faf5"/>
+ <path d="M121 160q0-21 25-27l41 1v53h-34q-32 0-32-27Z" fill="#42847c"/>
+ <path d="M128 142 202 40l39 26-63 109q-35 12-50-33Z" fill="#f6f9f3"/>
+ <path d="m174 94 21-29 25 17-21 33Z" fill="#cde3db"/>
+ <path d="M145 148l23-32 12 9-20 35M113 216v10m71-10v10" stroke-width="1.4"/>
+ <path d="M107 201C70 130 174 73 184 56Q201 18 247 39" stroke="#164647" stroke-width="5.5"/>
+ <path d="M108 200C71 131 175 74 185 57Q202 19 248 40" stroke="#aacbc2" stroke-width="1.4"/>
+ <path d="m235 32 110 45-12 42-118-39a25 25 0 0 1 20-48Z" fill="#eef5ed"/>
+ <path d="m226 71 96 33 9 14-107-34Z" fill="#84b4a7"/>
+ <path d="m265 56 46 18-6 15-46-17Z" fill="#d0e1da" stroke-width="1.4"/>
+ <path d="M239 34q32-23 72 11t50 55" stroke-width="5"/><path d="M239 34q32-23 72 11t50 55" stroke="#a5c9bf" stroke-width="1.3"/>
+ <path d="M320 117V84l14-6 47 6 16 16v28l-12 14h-24v-21Z" fill="#b7d5c9"/>
+ <use href="#pivot" x="151" y="158"/><use href="#pivot" x="226" y="56"/>
+ <g transform="translate(336 100) scale(.77)"><use href="#pivot"/></g>
+ <path d="M365 105h42v34h-42Z" fill="#ecf4ed"/><path d="M361 134h50v10h-50Z" fill="#1c5b57"/>
+ <path d="M369 144h34v12h-34Z" fill="#e5aa69"/><path d="m369 157-12 12v21h8v-17l14-13v-4Zm34 0 12 12v21h-8v-17l-14-13v-4Z" fill="#a1c4b9"/>
+ <path d="M380 113v13m6-13v13m6-13v13" stroke-width="1.5"/>
+ <circle cx="102" cy="239" r="2" fill="#123f41"/><circle cx="198" cy="239" r="2" fill="#123f41"/>
+</g>
+<g stroke="#d97035" stroke-width="1.5">
+ <path d="M365 245v-26h42v26Z" fill="#f9e0c6"/><path d="M386 180v39M377 200h18" stroke-dasharray="3 4"/><circle cx="386" cy="200" r="4" fill="#f9e0c6"/>
+ <path d="m396 194 31-20h28"/>
+</g><g font-family="Consolas,monospace" font-size="12"><text x="429" y="169" fill="#a34d1c">TCP</text><text x="35" y="180" transform="rotate(-90 35 180)" fill="#567d76">J2</text><text x="210" y="283" fill="#567d76" letter-spacing="2">06 AXES</text></g>
+<g stroke="#467570" stroke-width="1.4"><path d="M292 244h35l-4-3m4 3-4 3m-31-3v-31l3 4m-3-4-3 4m3 27-15 11"/></g>
+</svg>
+</template>
+<script id="bank" type="application/json">{"version":"2.1.0","course":"工业机器人操作与编程","courseCode":"02120307","modules":["示教与安全","选型与离线编程","坐标与工具","信号与通信","RAPID 基础","轨迹与搬运"],"sections":{"A":["一、判断题（正确打“√”，错误打“×”，每小题1分，共10分）","二、单项选择题(每小题2分，共30分)","三、填空题(每空2分，共20分)","四、简答题（每题5分，共15分）","五、程序填空题(每空2分，共10分)","六、编程题（15分）"],"B":["一、判断题（正确打“√”，错误打“×”，每小题1分，共10分）","二、单项选择题(每小题2分，共30分)","三、填空题(每空1分，共10分)","四、简答题（每题5分，共20分）","五、综合题（每题15分，共30分）"]},"questions":[{"id":"A-一-1","paper":"A","section":"一","number":1,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"机器人手动操作时，示教使能键要一直按住。      （      ）","answer":[0],"module":"示教与安全","title":"手动使能","topic":"手动使能","hint":"想想三位开关的有效位置。","explanation":"按手动示教运动理解，使能装置需保持在中间使能位置。松开或压到底都会失去使能。","mistake":"“按住”不是按到底，也不表示离开运动操作仍要按着。"},{"id":"A-一-2","paper":"A","section":"一","number":2,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"工业机器人在工作时，工作范围内可以站人。      （      ）","answer":[1],"module":"示教与安全","title":"作业范围","topic":"作业范围","hint":"题中说的是普通机器人正常自动作业。","explanation":"常规隔离工作站自动运行时，应防止人员进入危险区域。启动前先确认防护和清场。","mistake":"不能因机器人当前离得远就进入工作范围。"},{"id":"A-一-3","paper":"A","section":"一","number":3,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"ABB 机器人常见通信方式分为PC、现场总线、ABB标准I/O板。 （      ）","answer":[0],"module":"信号与通信","title":"通信方式","topic":"通信方式","hint":"区分上位机连接、总线与标准板卡。","explanation":"按课程的连接途径分类，PC 连接、现场总线和标准 I/O 板均可用于信息交换。","mistake":"三者的技术层级不同，板卡也可经现场总线连接。"},{"id":"A-一-4","paper":"A","section":"一","number":4,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"ABB机器人的仿真软件RobotStudio可以控制实际的机器人运动。 （      ）","answer":[1],"module":"选型与离线编程","title":"仿真与实机","topic":"仿真与实机","hint":"先区分离线工作站和在线控制器。","explanation":"原答为×。按纯离线仿真理解，动画只驱动模型。RobotStudio 也可连接真实控制器，在线能力取决于授权、模式和安全条件。","mistake":"不能把离线结果等同于实机动作。若按软件整体能力作答，须说清连接与授权前提。","discuss":true},{"id":"A-一-5","paper":"A","section":"一","number":5,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"一般工业机器人手臂有4个自由度。                           （      ）","answer":[1],"module":"选型与离线编程","title":"手臂自由度","topic":"手臂自由度","hint":"想一想常见六轴串联机械臂的结构。","explanation":"按常见串联机器人教学模型，手臂定位通常分配三个自由度，另由手腕调整姿态。结构随构型变化。","mistake":"不能把某种四轴机型概括为一般规律。"},{"id":"A-一-6","paper":"A","section":"一","number":6,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"MOVE语句用来表示机器人由初始位姿到目标位姿的运动。       （      ）","answer":[0],"module":"RAPID 基础","title":"运动语句","topic":"运动语句","hint":"先看语句描述对象。","explanation":"MOVE 类语句用来描述从当前位姿到目标位姿的运动。ABB RAPID 具体使用 MoveJ、MoveL 等指令。","mistake":"MOVE 是题中的概称，不能直接代替具体指令。"},{"id":"A-一-7","paper":"A","section":"一","number":7,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"Offs 功能是对目标位置执行 X、Y、Z 轴平移。                 （      ）","answer":[0],"module":"坐标与工具","title":"目标平移","topic":"目标平移","hint":"看三个分量对位置的影响。","explanation":"Offs 在工件坐标方向给目标叠加 X、Y、Z 位移，返回新的位置目标。","mistake":"函数计算目标，运动仍需要运动指令。"},{"id":"A-一-8","paper":"A","section":"一","number":8,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"Set 指令可以将 do1 信号置位结果为 0。                       （      ）","answer":[1],"module":"信号与通信","title":"输出置位","topic":"输出置位","hint":"对照置位和复位的含义。","explanation":"Set 将数字输出置为 1。清零可用 Reset。","mistake":"不能把置位和复位对调。"},{"id":"A-一-9","paper":"A","section":"一","number":9,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"ABB机器人新建的工具坐标，重量值为-1，必须修改为正值后才能调用例行程序测量工具重心。                                                  （      ）","answer":[0],"module":"坐标与工具","title":"新建工具的质量","topic":"新建工具的质量","hint":"检查教学控制器的初始值和辨识条件。","explanation":"原答为√。题目采用新建工具质量为 −1 的课堂情境，测重心前先给出有效正质量。不同版本、辨识方式和负载定义需要分别核查。","mistake":"不要把 −1 作为真实质量，也不能假设所有控制器的初始值相同。","discuss":true},{"id":"A-一-10","paper":"A","section":"一","number":10,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"使用 MoveC 指令完成一个完整的圆周运动只需要定义两个点。  （      ）","answer":[1],"module":"轨迹与搬运","title":"整圆与圆弧","topic":"整圆与圆弧","hint":"当前起点也参与确定圆弧。","explanation":"一个 MoveC 由当前位置、途经点和目标点确定一段圆弧。画整圆通常分成两段圆弧。","mistake":"指令内两个点参数不等于只靠两点就能确定整圆。"},{"id":"A-二-1","paper":"A","section":"二","number":1,"page":"1","type":"单选","points":2,"options":["仅能单轴运行","仅能在规定路径上运行","仅能用专用装置驱动","机器人不用运动"],"prompt":"机器人零点丢失的后果是 (       )。","answer":[0],"module":"示教与安全","title":"零点丢失","topic":"零点丢失","hint":"考虑坐标变换对校准的依赖。","explanation":"原答 A，按本课程校准受限场景理解。丢失零点后原有坐标定位不可靠，具体允许运动由故障和控制器决定。","mistake":"不可把选项视为故障后可以试动的授权。","discuss":true},{"id":"A-二-2","paper":"A","section":"二","number":2,"page":"1","type":"单选","points":2,"options":["1个","2个","3个","4个"],"prompt":"ABB机器人RAPID程序中，主程序的个数是(       )。","answer":[0],"module":"RAPID 基础","title":"主程序个数","topic":"主程序个数","hint":"限定为课堂中的单个普通任务。","explanation":"单任务按一个主入口理解，其他过程由它调用。","mistake":"多个模块或子程序并不等于多个主入口。"},{"id":"A-二-3","paper":"A","section":"二","number":3,"page":"1","type":"单选","points":2,"options":["8个","10个","16个","20个"],"prompt":"ABB机器人I/O板DSQC652中的输出点位的数量是(       )。","answer":[2],"module":"信号与通信","title":"DSQC652 输出点","topic":"DSQC652 输出点","hint":"注意只统计输出。","explanation":"DSQC652 配有 16 路数字输入和 16 路数字输出，本题只取后者。","mistake":"把输入和输出相加会重复计算。"},{"id":"A-二-4","paper":"A","section":"二","number":4,"page":"2","type":"单选","points":2,"options":["50mm/s","150mm/s","200mm/s","250mm/s"],"prompt":"为确保操作安全，手动模式下运行机器人时，机器人的最高速度为(       )。","answer":[3],"module":"示教与安全","title":"手动运行限速","topic":"手动运行限速","hint":"按常规手动限速示教情境。","explanation":"手动限速模式的上限为 250 mm/s，现场还可能有更低的限制。手动全速验证另有条件。","mistake":"上限不是操作建议，不应把它套用到所有模式。"},{"id":"A-二-5","paper":"A","section":"二","number":5,"page":"2","type":"单选","points":2,"options":["3","4","6","9"],"prompt":"工业机器人一般需要(       )个自由度才能使手部达到目标位置并处于期望姿态。","answer":[2],"module":"选型与离线编程","title":"位姿所需自由度","topic":"位姿所需自由度","hint":"分别考虑三维位置和姿态。","explanation":"一般空间位姿包含三个位置和三个姿态自由度，合计六个。","mistake":"到达目标点不等于能按指定姿态到达。"},{"id":"A-二-6","paper":"A","section":"二","number":6,"page":"2","type":"单选","points":2,"options":["NUM:=1","NUM:=NUM+1","DECR NUM","NUM+1"],"prompt":"对NUM进行加1的操作，下列表达式正确的是(       )。","answer":[1],"module":"RAPID 基础","title":"计数变量更新","topic":"计数变量更新","hint":"把一个旧值代入，再看是否写回。","explanation":"NUM:=NUM+1 先取旧值加一，再把结果写回 NUM。","mistake":"赋常数会丢掉旧值，单独的表达式不会更新变量。"},{"id":"A-二-7","paper":"A","section":"二","number":7,"page":"2","type":"单选","points":2,"options":["DO1","DI1","AO1","AI1"],"prompt":"表示ABB机器人数字输出信号的是(       )。","answer":[0],"module":"信号与通信","title":"信号代号","topic":"信号代号","hint":"区分数字和模拟、输入和输出。","explanation":"按题中命名约定，D 表示数字量，O 表示输出，DO1 对应数字输出。","mistake":"DI 是数字输入，AO 是模拟输出。"},{"id":"A-二-8","paper":"A","section":"二","number":8,"page":"2","type":"单选","points":2,"options":["定位精度和运动时间","定位精度和运动速度","运动速度和运动时间","位姿轨迹和运动速度"],"prompt":"点位控制方式（PTP）的主要技术指标是（      ）。","answer":[0],"module":"轨迹与搬运","title":"点位控制指标","topic":"点位控制指标","hint":"先问是否到得准，再问到位用时。","explanation":"PTP 重点是目标点的定位精度和两点间的运动时间，选 A。原答 C 遗漏定位精度。","mistake":"运动速度和运动时间都不能代替终点误差。"},{"id":"A-二-9","paper":"A","section":"二","number":9,"page":"2","type":"单选","points":2,"options":["10V","24V","220V","380V"],"prompt":"标准IO模块所提供的数字量电压为（      ）。","answer":[1],"module":"信号与通信","title":"标准 I/O 电压","topic":"标准 I/O 电压","hint":"区分信号电压与主电源电压。","explanation":"按课程使用的标准数字量板，标称信号电压为 24 V 直流。","mistake":"不能把设备供电电压当作数字量信号电压。"},{"id":"A-二-10","paper":"A","section":"二","number":10,"page":"2","type":"单选","points":2,"options":["MoveC","MoveL","MoveAbsj","MoveJ"],"prompt":"表示回原点直线的运动指令是 (       )。","answer":[1],"module":"RAPID 基础","title":"回原点的路径","topic":"回原点的路径","hint":"题目同时给了目的地和路径要求。","explanation":"回原点也可以指定路径。题目明确要求直线，应选 MoveL。原答 C 的 MoveAbsJ 指定绝对关节位置，不保证 TCP 走直线。","mistake":"只盯“原点”会忽略“直线”。"},{"id":"A-二-11","paper":"A","section":"二","number":11,"page":"2","type":"单选","points":2,"options":["法兰盘中心","末端执行器中心","底座中心","机械坐标中心点"],"prompt":"机器人的TCP点的位置是在 (       )。","answer":[0],"module":"坐标与工具","title":"TCP 位置","topic":"TCP 位置","hint":"先分清默认工具和已标定的工具。","explanation":"原答 A 在默认 tool0 前提下成立。TCP 是工具中心点，安装其他工具后按工具数据定义，可在工具工作端。","mistake":"未指定工具时不能断言 TCP 总在法兰盘或执行器几何中心。","discuss":true},{"id":"A-二-12","paper":"A","section":"二","number":12,"page":"2","type":"单选","points":2,"options":["基坐标系","工具坐标系","工件坐标系","大地坐标系"],"prompt":"下列(       )坐标系与工件台面或夹具相关。","answer":[2],"module":"坐标与工具","title":"夹具与坐标系","topic":"夹具与坐标系","hint":"看哪个坐标系跟随工件布置。","explanation":"工件坐标系表达工件或夹具相对于参考系的位置和姿态。","mistake":"工具坐标系描述工具，不能代替工件系。"},{"id":"A-二-13","paper":"A","section":"二","number":13,"page":"2","type":"单选","points":2,"options":["MoveC","Offs","WHILE","MoveJ"],"prompt":"ABB机器人的偏移指令是(       )。","answer":[1],"module":"坐标与工具","title":"偏移指令","topic":"偏移指令","hint":"区分运动、循环和求目标的功能。","explanation":"Offs 接收基准目标和三个平移量，返回偏移后的目标。","mistake":"严格说 Offs 是函数，本身不执行运动。"},{"id":"A-二-14","paper":"A","section":"二","number":14,"page":"2","type":"单选","points":2,"options":["抛光机器人","弧焊机器人","装配机器人","搬运机器人"],"prompt":"机器人作业过程分两类，一类是非接触式，一类是接触式。下面哪种机器人属于非接触式作业机器人(       )。","answer":[1],"module":"选型与离线编程","title":"非接触式作业","topic":"非接触式作业","hint":"看工艺过程中是否依赖机械接触。","explanation":"常规弧焊靠电弧跨越间隙传递能量，按该题分类属于非接触式。","mistake":"抛光、装配和常规抓取搬运通常需要机械接触。"},{"id":"A-二-15","paper":"A","section":"二","number":15,"page":"2","type":"单选","points":2,"options":["StopDO","PulseDO","ResetDO","SetDO"],"prompt":"设置数字输出信号（DO）为1并保持的指令是（      ）。","answer":[3],"module":"信号与通信","title":"保持数字输出","topic":"保持数字输出","hint":"区分保持状态和定时脉冲。","explanation":"SetDO 配合目标值 1 可设置并保持高电平，直到再次改变输出。","mistake":"PulseDO 的用途是产生定时脉冲。"},{"id":"A-三-1","paper":"A","section":"三","number":1,"page":"3","type":"填空","points":4,"fields":2,"perBlank":2,"prompt":"ABB机器人手动操作机器人运动一共有三种模式：________、重定位运动和________。","module":"示教与安全","topic":"三种手动运动","title":"三种手动运动","answer":[["单轴运动","单轴","关节运动","关节","轴运动","单轴模式","单轴运动模式","关节运动模式"],["线性运动","直线运动","线性","直线","线性运动模式","直线运动模式","线性模式","直线模式"]],"hint":"区分按轴调整和沿空间方向移动。","explanation":"除重定位外，单轴运动按关节调整，线性运动使 TCP 沿给定方向平移。两空可交换。","mistake":"不要把圆弧编程列入手动操纵方式。","swap":true},{"id":"A-三-2","paper":"A","section":"三","number":2,"page":"3","type":"填空","points":4,"fields":2,"perBlank":2,"prompt":"指令“MoveL P30,v100, fine, tool0;”中，fine表示________,V100表示________。","module":"RAPID 基础","topic":"MoveL 的两项参数","title":"MoveL 的两项参数","answer":[["精确停止","精确到达","精确到位","精确到点","准确到达","准确到位","精确停点","精停","精停点","停止点","到点停止","到位停止","到达目标点并停止","精确定位","精确到达目标点","精确到达并停止","精确停止点","到位停稳","精确点","精确停靠","准确停止","准确到点","精准到位","精确到达目标位置","精确到达指定点","精确到达该点","精确停止位置","到达目标点后停止","停稳","精确到位并停止"],["100 mm/s","移动速度为100mm/s","100毫米/秒","100毫米每秒","每秒100毫米","速度为100mm/s","运动速度为100mm/s","移动速度100mm/s","速度100mm/s","运动速度100mm/s","TCP速度为100mm/s","TCP速度100mm/s","100mm每秒","0.1m/s","6m/min","机器人移动速度为100mm/s","TCP移动速度为100mm/s","速度为100毫米每秒","移动速度为100毫米每秒","速度为每秒100毫米"]],"hint":"一项规定到点方式，另一项给出 TCP 编程速度。","explanation":"fine 要求到点停稳。v100 的 TCP 平移速度分量为 100 mm/s，速度答案请带单位。","mistake":"精停没有规定额外等待的秒数。","swap":false},{"id":"A-三-3","paper":"A","section":"三","number":3,"page":"3","type":"填空","points":4,"fields":2,"perBlank":2,"prompt":"RAPID程序的基本结构单位是________，它包含在________中。","module":"RAPID 基础","topic":"程序的层次","title":"程序的层次","answer":[["例行程序","routine","例行程序(routine)","例行程序routine"],["程序模块","模块","module","程序模块(module)","模块(module)","程序模块module"]],"hint":"先找结构单位，再找存放它的容器。","explanation":"例行程序是组织程序逻辑的基本单位，定义在模块中。","mistake":"不能把模块放在例行程序里面。","swap":false},{"id":"A-三-4","paper":"A","section":"三","number":4,"page":"3","type":"填空","points":4,"fields":2,"perBlank":2,"prompt":"机器人四大家品牌是安川、________、库卡和________。","module":"选型与离线编程","topic":"机器人品牌","title":"机器人品牌","answer":[["发那科","发那科公司","FANUC","发那科(FANUC)","发那科FANUC"],["ABB","ABB公司","ABB机器人","阿西布朗勃法瑞"]],"hint":"结合题面已经列出的两家厂商。","explanation":"常说的机器人四大家族包括安川、发那科、库卡和 ABB，空位顺序不限。","mistake":"两空需要不同品牌。","swap":true},{"id":"A-三-5","paper":"A","section":"三","number":5,"page":"3","type":"填空","points":4,"fields":2,"perBlank":2,"prompt":"ABB机器人的四大坐标系是：大地坐标系、________、工具坐标系、________等。","module":"坐标与工具","topic":"常用坐标系","title":"常用坐标系","answer":[["基坐标系","基座坐标系","基座标系","基坐标","基座坐标","机器人基坐标系","base"],["工件坐标系","工件坐标","工件座标系","工件系","wobj","workobject"]],"hint":"从机器人安装基准和工件基准分别考虑。","explanation":"缺少的是基坐标系与工件坐标系，两者顺序不限。","mistake":"不要再次填入题面已给的工具坐标系。","swap":true},{"id":"A-四-1","paper":"A","section":"四","number":1,"page":"3","type":"简答","points":5,"prompt":"请答出下图中ABB机器人示教器中A-H字母代表的构件名称。","figure":"pendant","module":"示教与安全","title":"示教器 A–H 识图","topic":"示教器 A–H 识图","answer":"A 连接电缆\nB 触摸屏\nC 急停开关\nD 手动操作摇杆\nE USB 接口\nF 使能器按钮\nG 触摸屏用笔\nH 示教器复位按钮","hint":"先看正面，再按背面的引线端点区分构件。","explanation":"正面大屏与操纵杆用于人机交互。背面的使能装置、用笔与复位按钮要依引线区分。","mistake":"急停和使能有不同作用，不能混作同一个按钮。","checks":["A–D 逐一对应正面的构件","核对 E、F 的箭头","分别核对 G、H，不按其他型号图号套用"],"video":{"kind":"pendant","id":"A-四-1","title":"示教器构件识图","file":"videos/a41.mp4","fps":30,"cues":[{"start":0,"end":78,"line":1,"action":"A  连接电缆","info":"连接示教器与控制器","round":0,"io":"","value":""},{"start":78,"end":156,"line":2,"action":"B  触摸屏","info":"显示界面和接收触控","round":0,"io":"","value":""},{"start":156,"end":234,"line":3,"action":"C  急停开关","info":"红色蘑菇头，黄色底座","round":0,"io":"","value":""},{"start":234,"end":312,"line":4,"action":"D  手动操作摇杆","info":"手动操作时输入方向","round":0,"io":"","value":""},{"start":312,"end":416,"line":5,"action":"E  USB 接口","info":"机身侧面的数据接口","round":0,"io":"","value":""},{"start":416,"end":494,"line":6,"action":"F  三位使能器按钮","info":"背部握持区，区分三个位置","round":0,"io":"","value":""},{"start":494,"end":572,"line":7,"action":"G  触摸屏用笔","info":"机身收纳槽中的触控笔","round":0,"io":"","value":""},{"start":572,"end":650,"line":8,"action":"H  示教器复位按钮","info":"背面的小型复位按钮","round":0,"io":"","value":""}]}},{"id":"A-四-2","paper":"A","section":"四","number":2,"page":"3","type":"简答","points":5,"prompt":"列举在工业机器人操作与编程过程中必须遵守的安全规范。","module":"示教与安全","title":"安全规范","topic":"安全规范","answer":"① 接受培训并获授权，辨识危险区。\n② 手动示教采用规定的安全速度，运动时保持中位使能。\n③ 进入危险区按作业规程停机、防止意外启动。\n④ 检修时隔离危险能源并上锁挂牌。\n⑤ 自动运行前清场并警示。保持安全门、光栅等防护功能有效。","hint":"按操作前、示教、进入危险区和自动运行几种情境整理。","explanation":"把人员资格、风险识别、安全功能和危险能源隔离分开写。","mistake":"急停不能单独保证检修安全，课堂答案不能代替现场规程。","checks":["覆盖培训与风险识别","说明示教模式和使能要求","区分急停与危险能源隔离","写出清场、防护和警示"]},{"id":"A-四-3","paper":"A","section":"四","number":3,"page":"3","type":"简答","points":5,"prompt":"为完整实现工艺流程，自动化生产线中的机器人选型时需考虑哪些因素？","module":"选型与离线编程","title":"生产线机器人选型","topic":"生产线机器人选型","answer":"核算工具和工件的总负载、所需自由度、工作范围与臂展、重复定位精度、速度与节拍。也可考虑安装条件、本体重量、制动能力、环境及防护等级等。","hint":"按能否搬动、够到、达到精度和适应环境逐项考虑。","explanation":"负载、空间、精度、节拍与使用环境要同时满足。","mistake":"只看额定负载，容易漏掉工具重量、重心和工作姿态。","checks":["写出载荷和空间条件","考虑精度、速度和节拍","核对安装、制动及防护"]},{"id":"A-五-1","paper":"A","section":"五","number":1,"page":"4","type":"程序填空","points":10,"code":"PROC Main()\n  MoveJ PHome, v1000, z50, tool0;\n  MoveL P1, v500, fine, tool0;\n  ______________________________;\n  ______________________________;\n  ______________________________;\n  ______________________________;\n  ______________________________;\nENDPROC","fields":5,"prompt":"请根据要求完成 ABB 机器人画正方形路径的程序框架，要求：从 PHome 点开始，以 P1 点为起点，运用 MoveL 和 OFFS 指令画一个边长为 100mm 的正方形，最后返回 PHome（假设 X 正方向为正方形一边，Y 正方向为正方形另一边），将程序补全写在横线上。","module":"轨迹与搬运","title":"正方形路径 · 五空","topic":"正方形路径 · 五空","answer":"PROC Main()\n  MoveJ PHome, v1000, z50, tool0;\n  MoveL P1, v500, fine, tool0;\n  MoveL Offs(P1, 100, 0, 0), v500, fine, tool0;\n  MoveL Offs(P1, 100, 100, 0), v500, fine, tool0;\n  MoveL Offs(P1, 0, 100, 0), v500, fine, tool0;\n  MoveL P1, v500, fine, tool0;\n  MoveJ PHome, v1000, z50, tool0;\nENDPROC","hint":"先在平面上把 P1 标为 (0,0)，依次标出四条边的终点。闭合轮廓后，再核对还有哪个任务没完成。","explanation":"第 4–7 行用 MoveL 连出四条 100 mm 的边，第 8 行另填回程指令。前四空也可先沿 +Y 再沿 +X 等效绕行。末行 MoveJ 的 z50 是转弯区参数，不能据此指定关节运动的 TCP 路径。","mistake":"闭合到 P1 只完成画图。第五空负责回程，注意题面已印分号。速度、转弯区和工具应写在 Offs 的括号外。","checks":["第 1 空 · 从 P1 沿 +X 到 (100, 0, 0) mm","第 2 空 · 仍以 P1 为基准，到 (100, 100, 0) mm","第 3 空 · 沿 −X 到 (0, 100, 0) mm","第 4 空 · 用 MoveL 返回 P1，闭合四条边","第 5 空 · 闭合后用 MoveJ 返回 PHome，核对 v1000、z50、tool0"],"lesson":{"kind":"square","tokens":["MoveJ","PHome","v1000","z50","tool0","MoveL","P1","v500","fine","Offs","100","ENDPROC"],"steps":[{"title":"确定起点与正方向","body":"框架先到 P1。用它作基准，沿 +X 画第一条边。第一个空只改变一个水平分量。","lines":[3,4]},{"title":"辨认对角顶点","body":"第二条边平行于 +Y。目标仍相对 P1 计算，第一条边产生的 X 偏移要保留。","lines":[5]},{"title":"回到起点正上方","body":"沿 −X 返回，Y 偏移保持不变。检查这一段与第一条边平行，长度相等。","lines":[6]},{"title":"闭合与回程分开写","body":"第四条边先回 P1，再填第 5 空，回到题面指定的初始位。比较首条定位语句。每行只保留一个分号。","lines":[7,8]}]},"perBlank":2,"video":{"kind":"square","id":"A-五-1","title":"正方形路径程序填空","file":"videos/a51.mp4","fps":30,"cues":[{"start":0,"end":39,"line":1,"action":"进入主过程","info":"P1 为相对偏移基准","round":0,"io":"","value":""},{"start":39,"end":90,"line":2,"action":"准备起始位置","info":"PHome  ·  v1000  /  z50","round":0,"io":"","value":""},{"start":90,"end":146,"line":3,"action":"到正方形起点","info":"P1  ·  (0, 0, 0) mm","round":0,"io":"","value":""},{"start":146,"end":207,"line":4,"action":"第一边  ·  沿 +X","info":"(100, 0, 0) mm","round":0,"io":"","value":""},{"start":207,"end":268,"line":5,"action":"第二边  ·  沿 +Y","info":"(100, 100, 0) mm","round":0,"io":"","value":""},{"start":268,"end":329,"line":6,"action":"第三边  ·  沿 −X","info":"(0, 100, 0) mm","round":0,"io":"","value":""},{"start":329,"end":390,"line":7,"action":"第四边  ·  沿 −Y","info":"P1  ·  (0, 0, 0) mm","round":0,"io":"","value":""},{"start":390,"end":445,"line":8,"action":"返回初始位","info":"PHome  ·  v1000  /  z50","round":0,"io":"","value":""},{"start":445,"end":484,"line":9,"action":"结束主过程","info":"四边闭合  ·  已返回","round":0,"io":"","value":""}]}},{"id":"A-六-1","paper":"A","section":"六","number":1,"page":"4","type":"编程","points":15,"prompt":"请编写出以下搬运码垛程序，使机器人完成从Home点移动到工作位置，完成把位置点10的小圆片搬至位置点50，吸盘打开的信号为DO11，吸盘关闭的信号为DO12，等待时间设置为2秒，重复搬运5次小圆片，小圆片厚度为2mm，在位置点50进行自动码垛叠料,并回到Home点的工作过程。","figure":"stack","module":"轨迹与搬运","title":"圆片搬运与自动码垛","topic":"圆片搬运与自动码垛","answer":"MoveL PHome,v150,fine,tool0;\nMoveL Offs(P10, 0, 0, 50), v150, fine, tool0;\nFOR i FROM 1 TO 5 DO\n  MoveL P10,v150,fine,tool0;\n  Reset DO12;\n  Set DO11;\n  WaitTime 2;\n  MoveL Offs(P10,0,0,50),v150,fine,tool0;\n  MoveL Offs(P50,0,0,50),v150,fine,tool0;\n  MoveL Offs(P50,0,0,(i-1)*2),v150,fine,tool0;\n  Reset DO11;\n  Set DO12;\n  WaitTime 2;\n  MoveL Offs(P50,0,0,50),v150,fine,tool0;\n  MoveL Offs(P10,0,0,50),v150,fine,tool0;\nENDFOR\nMoveL PHome,v150,fine,tool0;","hint":"先想从 Home 怎样接近第一次取料的位置，再把取料、吸附、抬升、放料、释放和退出分开。比较第一片和最后一片的放料高度。","explanation":"先从 PHome 到 P10 上方 50 mm，再进入 FOR 循环，竖直下降到 P10 取料。每轮结束时回到 P10 上方。假设 P10 固定补料，P50 为首片放置位，工件坐标系 +Z 向上。第 i 片放料偏移为 (i−1)×2 mm，吸附、释放后各等 2 s。v150、tool0 和上方 50 mm 是示例设定，题面没有指定。","mistake":"题图的 1–8 是照片标记，不能据此把题干点位 10、50 改成 1、5。输出命令和定时不证明吸附成功，示例没有实机安全校验。","checks":["循环前先从 PHome 到 P10 上方的过渡点，五轮结束后回到 PHome","取料用 P10，放料用 P50 作基准","先撤销相反信号再置位，吸附与释放后各等 2 s","五次放料相对高度为 0、2、4、6、8 mm","取放后先抬升，每轮回到 P10 上方。速度等运动参数写在 Offs 的括号外"],"lesson":{"kind":"stack","tokens":["PHome","FOR","i","FROM","1","TO","5","DO","MoveL","P10","P50","Offs","2","DO11","DO12","Reset","Set","WaitTime","v150","fine","tool0","50","ENDFOR"],"steps":[{"title":"先到取料点上方","body":"从 PHome 先到 P10 上方 50 mm 的过渡点。第 2 行在循环外，只执行一次。进入 FOR 后再下降到 P10。第一片直接放在 P50。","lines":[1,2,3,4,10]},{"title":"先吸附，再抬起","body":"上一轮结束时已回到 P10 上方。假设下一片已补到 P10，直接下降取料。先撤销关闭信号，再发出打开信号，等待后抬起。","lines":[4,5,6,7,8]},{"title":"分清两个高度","body":"第三片下方已有两片。到放料位上方后再下降，放料偏移与横移时使用的相对抬升量要分开。","lines":[8,9,10]},{"title":"释放与退出","body":"第四片放在前三片上方。撤销打开信号，再给关闭信号并等待。先抬升，再回到 P10 上方，准备下一轮。","lines":[10,11,12,13,14,15]},{"title":"检查末片并回程","body":"第五片下方已有四片。五轮定时合计 20 s，不含运动。最后一轮仍先退出到 P10 上方，结束循环后再回 PHome。","lines":[10,14,15,16,17]}]},"video":{"kind":"stack","id":"A-六-1","title":"圆片搬运与自动码垛","file":"videos/a61.mp4","fps":30,"cues":[{"start":0,"end":51,"line":1,"action":"进入初始位","info":"PHome  ·  起始姿态示意","round":0,"io":"01","value":""},{"start":51,"end":108,"line":2,"action":"首次取料前过渡","info":"P10  ·  ΔZ +50 mm","round":0,"io":"01","value":""},{"start":108,"end":123,"line":3,"action":"进入循环","info":"第 1 片  /  共 5 片","round":1,"io":"01","value":""},{"start":123,"end":150,"line":4,"action":"下降取料","info":"P10  ·  固定补料","round":1,"io":"01","value":""},{"start":150,"end":162,"line":5,"action":"撤销关闭信号","info":"DO12 → 0","round":1,"io":"00","value":""},{"start":162,"end":174,"line":6,"action":"打开吸盘","info":"DO11 → 1","round":1,"io":"10","value":""},{"start":174,"end":234,"line":7,"action":"等待吸附","info":"WaitTime 2 s","round":1,"io":"10","value":""},{"start":234,"end":261,"line":8,"action":"垂直抬起","info":"P10  ·  ΔZ +50 mm","round":1,"io":"10","value":""},{"start":261,"end":306,"line":9,"action":"转移到放料位上方","info":"P50  ·  ΔZ +50 mm","round":1,"io":"10","value":""},{"start":306,"end":333,"line":10,"action":"按层高放料","info":"P50  ·  ΔZ +0 mm","round":1,"io":"10","value":""},{"start":333,"end":345,"line":11,"action":"撤销打开信号","info":"DO11 → 0","round":1,"io":"00","value":""},{"start":345,"end":357,"line":12,"action":"关闭吸盘","info":"DO12 → 1","round":1,"io":"01","value":""},{"start":357,"end":417,"line":13,"action":"等待释放","info":"WaitTime 2 s","round":1,"io":"01","value":""},{"start":417,"end":444,"line":14,"action":"抬离圆片","info":"P50  ·  ΔZ +50 mm","round":1,"io":"01","value":""},{"start":444,"end":489,"line":15,"action":"返回取料位上方","info":"P10  ·  ΔZ +50 mm","round":1,"io":"01","value":""},{"start":489,"end":504,"line":16,"action":"结束本轮","info":"已放 1 片","round":1,"io":"01","value":""},{"start":504,"end":519,"line":3,"action":"进入循环","info":"第 2 片  /  共 5 片","round":2,"io":"01","value":""},{"start":519,"end":546,"line":4,"action":"下降取料","info":"P10  ·  固定补料","round":2,"io":"01","value":""},{"start":546,"end":558,"line":5,"action":"撤销关闭信号","info":"DO12 → 0","round":2,"io":"00","value":""},{"start":558,"end":570,"line":6,"action":"打开吸盘","info":"DO11 → 1","round":2,"io":"10","value":""},{"start":570,"end":630,"line":7,"action":"等待吸附","info":"WaitTime 2 s","round":2,"io":"10","value":""},{"start":630,"end":657,"line":8,"action":"垂直抬起","info":"P10  ·  ΔZ +50 mm","round":2,"io":"10","value":""},{"start":657,"end":702,"line":9,"action":"转移到放料位上方","info":"P50  ·  ΔZ +50 mm","round":2,"io":"10","value":""},{"start":702,"end":729,"line":10,"action":"按层高放料","info":"P50  ·  ΔZ +2 mm","round":2,"io":"10","value":""},{"start":729,"end":741,"line":11,"action":"撤销打开信号","info":"DO11 → 0","round":2,"io":"00","value":""},{"start":741,"end":753,"line":12,"action":"关闭吸盘","info":"DO12 → 1","round":2,"io":"01","value":""},{"start":753,"end":813,"line":13,"action":"等待释放","info":"WaitTime 2 s","round":2,"io":"01","value":""},{"start":813,"end":840,"line":14,"action":"抬离圆片","info":"P50  ·  ΔZ +50 mm","round":2,"io":"01","value":""},{"start":840,"end":885,"line":15,"action":"返回取料位上方","info":"P10  ·  ΔZ +50 mm","round":2,"io":"01","value":""},{"start":885,"end":900,"line":16,"action":"结束本轮","info":"已放 2 片","round":2,"io":"01","value":""},{"start":900,"end":915,"line":3,"action":"进入循环","info":"第 3 片  /  共 5 片","round":3,"io":"01","value":""},{"start":915,"end":942,"line":4,"action":"下降取料","info":"P10  ·  固定补料","round":3,"io":"01","value":""},{"start":942,"end":954,"line":5,"action":"撤销关闭信号","info":"DO12 → 0","round":3,"io":"00","value":""},{"start":954,"end":966,"line":6,"action":"打开吸盘","info":"DO11 → 1","round":3,"io":"10","value":""},{"start":966,"end":1026,"line":7,"action":"等待吸附","info":"WaitTime 2 s","round":3,"io":"10","value":""},{"start":1026,"end":1053,"line":8,"action":"垂直抬起","info":"P10  ·  ΔZ +50 mm","round":3,"io":"10","value":""},{"start":1053,"end":1098,"line":9,"action":"转移到放料位上方","info":"P50  ·  ΔZ +50 mm","round":3,"io":"10","value":""},{"start":1098,"end":1125,"line":10,"action":"按层高放料","info":"P50  ·  ΔZ +4 mm","round":3,"io":"10","value":""},{"start":1125,"end":1137,"line":11,"action":"撤销打开信号","info":"DO11 → 0","round":3,"io":"00","value":""},{"start":1137,"end":1149,"line":12,"action":"关闭吸盘","info":"DO12 → 1","round":3,"io":"01","value":""},{"start":1149,"end":1209,"line":13,"action":"等待释放","info":"WaitTime 2 s","round":3,"io":"01","value":""},{"start":1209,"end":1236,"line":14,"action":"抬离圆片","info":"P50  ·  ΔZ +50 mm","round":3,"io":"01","value":""},{"start":1236,"end":1281,"line":15,"action":"返回取料位上方","info":"P10  ·  ΔZ +50 mm","round":3,"io":"01","value":""},{"start":1281,"end":1296,"line":16,"action":"结束本轮","info":"已放 3 片","round":3,"io":"01","value":""},{"start":1296,"end":1311,"line":3,"action":"进入循环","info":"第 4 片  /  共 5 片","round":4,"io":"01","value":""},{"start":1311,"end":1338,"line":4,"action":"下降取料","info":"P10  ·  固定补料","round":4,"io":"01","value":""},{"start":1338,"end":1350,"line":5,"action":"撤销关闭信号","info":"DO12 → 0","round":4,"io":"00","value":""},{"start":1350,"end":1362,"line":6,"action":"打开吸盘","info":"DO11 → 1","round":4,"io":"10","value":""},{"start":1362,"end":1422,"line":7,"action":"等待吸附","info":"WaitTime 2 s","round":4,"io":"10","value":""},{"start":1422,"end":1449,"line":8,"action":"垂直抬起","info":"P10  ·  ΔZ +50 mm","round":4,"io":"10","value":""},{"start":1449,"end":1494,"line":9,"action":"转移到放料位上方","info":"P50  ·  ΔZ +50 mm","round":4,"io":"10","value":""},{"start":1494,"end":1521,"line":10,"action":"按层高放料","info":"P50  ·  ΔZ +6 mm","round":4,"io":"10","value":""},{"start":1521,"end":1533,"line":11,"action":"撤销打开信号","info":"DO11 → 0","round":4,"io":"00","value":""},{"start":1533,"end":1545,"line":12,"action":"关闭吸盘","info":"DO12 → 1","round":4,"io":"01","value":""},{"start":1545,"end":1605,"line":13,"action":"等待释放","info":"WaitTime 2 s","round":4,"io":"01","value":""},{"start":1605,"end":1632,"line":14,"action":"抬离圆片","info":"P50  ·  ΔZ +50 mm","round":4,"io":"01","value":""},{"start":1632,"end":1677,"line":15,"action":"返回取料位上方","info":"P10  ·  ΔZ +50 mm","round":4,"io":"01","value":""},{"start":1677,"end":1692,"line":16,"action":"结束本轮","info":"已放 4 片","round":4,"io":"01","value":""},{"start":1692,"end":1707,"line":3,"action":"进入循环","info":"第 5 片  /  共 5 片","round":5,"io":"01","value":""},{"start":1707,"end":1734,"line":4,"action":"下降取料","info":"P10  ·  固定补料","round":5,"io":"01","value":""},{"start":1734,"end":1746,"line":5,"action":"撤销关闭信号","info":"DO12 → 0","round":5,"io":"00","value":""},{"start":1746,"end":1758,"line":6,"action":"打开吸盘","info":"DO11 → 1","round":5,"io":"10","value":""},{"start":1758,"end":1818,"line":7,"action":"等待吸附","info":"WaitTime 2 s","round":5,"io":"10","value":""},{"start":1818,"end":1845,"line":8,"action":"垂直抬起","info":"P10  ·  ΔZ +50 mm","round":5,"io":"10","value":""},{"start":1845,"end":1890,"line":9,"action":"转移到放料位上方","info":"P50  ·  ΔZ +50 mm","round":5,"io":"10","value":""},{"start":1890,"end":1917,"line":10,"action":"按层高放料","info":"P50  ·  ΔZ +8 mm","round":5,"io":"10","value":""},{"start":1917,"end":1929,"line":11,"action":"撤销打开信号","info":"DO11 → 0","round":5,"io":"00","value":""},{"start":1929,"end":1941,"line":12,"action":"关闭吸盘","info":"DO12 → 1","round":5,"io":"01","value":""},{"start":1941,"end":2001,"line":13,"action":"等待释放","info":"WaitTime 2 s","round":5,"io":"01","value":""},{"start":2001,"end":2028,"line":14,"action":"抬离圆片","info":"P50  ·  ΔZ +50 mm","round":5,"io":"01","value":""},{"start":2028,"end":2073,"line":15,"action":"返回取料位上方","info":"P10  ·  ΔZ +50 mm","round":5,"io":"01","value":""},{"start":2073,"end":2088,"line":16,"action":"结束循环","info":"已放 5 片","round":5,"io":"01","value":""},{"start":2088,"end":2160,"line":17,"action":"回到初始位","info":"PHome  ·  已放 5 片","round":5,"io":"01","value":""}]}},{"id":"B-一-1","paper":"B","section":"一","number":1,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"ABB机器人示教器主界面可显示当前机器人工作模式。（      ）","answer":[0],"module":"示教与安全","title":"工作模式显示","topic":"工作模式显示","hint":"留意示教器的状态栏。","explanation":"常见 IRC5 示教器可在状态栏查看当前操作模式。","mistake":"模式显示不等于可以在屏幕上随意切换模式。"},{"id":"B-一-2","paper":"B","section":"一","number":2,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"ABB标准I/O板DSQC651，主要包含的接口包括数字输出接口、模拟输出接口、DeviceNet接口、数字输入接口。                  （      ）","answer":[0],"module":"信号与通信","title":"DSQC651 接口","topic":"DSQC651 接口","hint":"按总线接口、输入和输出分别核对。","explanation":"DSQC651 是带数字输入、数字输出和模拟输出的组合 I/O 单元，采用 DeviceNet 通信。","mistake":"勿把模拟输出误记成模拟输入。"},{"id":"B-一-3","paper":"B","section":"一","number":3,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"重定位运动时，工业机器人的TCP会随着控制杆的偏转方向移动。（      ）","answer":[1],"module":"坐标与工具","title":"重定位运动","topic":"重定位运动","hint":"区分改变位置与改变姿态。","explanation":"重定位运动围绕所选 TCP 改变姿态，理想情况下 TCP 的位置保持不变。","mistake":"看到手腕转动不等于 TCP 沿摇杆方向平移。"},{"id":"B-一-4","paper":"B","section":"一","number":4,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"ABB机器人的仿真软件RobotStudio可以控制实际的机器人运动。 （      ）","answer":[1],"module":"选型与离线编程","title":"仿真与实机","topic":"仿真与实机","hint":"先区分离线工作站和在线控制器。","explanation":"原答为×。纯离线仿真只驱动模型。软件也能在线连接真实控制器，控制权限受授权、模式与安全条件限制。","mistake":"按软件整体能力作答时应补充条件，离线画面不能证明实机已经动作。","discuss":true},{"id":"B-一-5","paper":"B","section":"一","number":5,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"手持ABB示教器的正确方法为右手握示教器，四指松弛的按在使能器按钮上，左手进行屏幕和按钮的操作。                                      （      ）","answer":[1],"module":"示教与安全","title":"示教器握持","topic":"示教器握持","hint":"看使能器和摇杆分别在哪一侧。","explanation":"原卷对应的传统示教器按左手持握并控制使能器、右手操作摇杆或屏幕理解。","mistake":"题目左右手分工颠倒。其他型号应按对应手册确认。"},{"id":"B-一-6","paper":"B","section":"一","number":6,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"MOVE语句用来表示机器人由初始位姿到目标位姿的运动。       （      ）","answer":[0],"module":"RAPID 基础","title":"运动语句","topic":"运动语句","hint":"先看语句描述对象。","explanation":"MOVE 类语句描述从初始位姿到目标位姿的运动。ABB RAPID 再用具体指令指定轨迹。","mistake":"不要把概称直接写成完整 RAPID 指令。"},{"id":"B-一-7","paper":"B","section":"一","number":7,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"ABB工业机器人系统可以长时间进行工作，无需定期重新启动运行。（      ）","answer":[0],"module":"示教与安全","title":"连续运行","topic":"连续运行","hint":"区分正常连续工作和定期维护。","explanation":"按原卷正常运行条件，控制系统可长时间工作，并没有一律定时重启的要求。","mistake":"无需固定重启不等于免维护，故障和升级按规定处理。"},{"id":"B-一-8","paper":"B","section":"一","number":8,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"工业机器人关机时，为方便可直接拉闸断电。                 （      ）","answer":[1],"module":"示教与安全","title":"正常停机","topic":"正常停机","hint":"想想系统数据何时完成保存。","explanation":"正常停机应依设备规程完成系统关闭，再按规定切断相应电源。","mistake":"直接拉闸不能替代正常关机流程。"},{"id":"B-一-9","paper":"B","section":"一","number":9,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"用户创建新工具坐标后，不需要将mass的值更改为正值。        （      ）","answer":[1],"module":"坐标与工具","title":"工具 mass 参数","topic":"工具 mass 参数","hint":"质量是否应反映实际负载？","explanation":"按本课程创建有质量工具的情境，应填写有效的正质量。","mistake":"保留无效占位值会使负载数据失真。"},{"id":"B-一-10","paper":"B","section":"一","number":10,"page":"1","type":"判断","points":1,"options":["正确（√）","错误（×）"],"prompt":"在机器人程序中，V200表示机器人的运动速度，单位是m/min。 （      ）","answer":[1],"module":"RAPID 基础","title":"v200 单位","topic":"v200 单位","hint":"看 TCP 平移速度分量的时间单位。","explanation":"预定义 v200 的 TCP 编程速度分量为 200 mm/s。","mistake":"不要把毫米每秒看成米每分钟，也不能保证瞬时速度恒定。"},{"id":"B-二-1","paper":"B","section":"二","number":1,"page":"1","type":"单选","points":2,"options":["仅能单轴运行","仅能在规定路径上运行","仅能用专用装置驱动","机器人不用运动"],"prompt":"机器人零点丢失的后果是 (       )。","answer":[0],"module":"示教与安全","title":"零点丢失","topic":"零点丢失","hint":"考虑坐标定位依赖的校准条件。","explanation":"原答 A，按课程校准受限情境理解。实际允许运动取决于控制器状态和故障类型。","mistake":"校准丢失时不得据此自行试动机器人。","discuss":true},{"id":"B-二-2","paper":"B","section":"二","number":2,"page":"1","type":"单选","points":2,"options":["10ms","10s","10min","10h"],"prompt":"WaitTime 10指令表示等待时间为(       )。","answer":[1],"module":"RAPID 基础","title":"等待时长","topic":"等待时长","hint":"关注 WaitTime 默认使用的时间单位。","explanation":"WaitTime 的时长参数用秒，10 表示 10 s。","mistake":"不要把秒看成毫秒或分钟。"},{"id":"B-二-3","paper":"B","section":"二","number":3,"page":"1–2","type":"单选","points":2,"options":["DSQC653","DSQC667","DSQC377A","DSQC509"],"prompt":"ABB机器人标准的用于输送链跟踪的I/O板是(       )。","answer":[2],"module":"信号与通信","title":"输送链跟踪板","topic":"输送链跟踪板","hint":"看哪块板与编码器跟踪相关。","explanation":"原卷指定的旧型号选项中，DSQC377A 接收输送链编码器相关信息。","mistake":"其他版本的板卡型号不能直接代入题中。"},{"id":"B-二-4","paper":"B","section":"二","number":4,"page":"2","type":"单选","points":2,"options":["自动","手动限速","手动全速","A&C"],"prompt":"ABB机器人在哪种状态下无法编辑程序(       )。","answer":[3],"module":"示教与安全","title":"编辑权限","topic":"编辑权限","hint":"结合课堂示教器的操作模式。","explanation":"原答 D，按传统示教器的课堂权限，手动限速适用于示教和编辑，自动运行和手动全速验证均不作为普通编辑模式。","mistake":"不能脱离具体系统版本、编辑渠道和权限判断所有情况。","discuss":true},{"id":"B-二-5","paper":"B","section":"二","number":5,"page":"2","type":"单选","points":2,"options":["3","4","6","9"],"prompt":"工业机器人一般需要(       )个自由度才能使手部达到目标位置并处于期望姿态。","answer":[2],"module":"选型与离线编程","title":"位姿所需自由度","topic":"位姿所需自由度","hint":"分别数位置和姿态分量。","explanation":"空间位置需要三个独立分量，姿态又需要三个，通常合计六个。","mistake":"只考虑定位会漏掉姿态。"},{"id":"B-二-6","paper":"B","section":"二","number":6,"page":"2","type":"单选","points":2,"options":["位移","速度","时间","加速度"],"prompt":"轨迹规划即将所有的关节变量表示为(       )的函数。","answer":[2],"module":"轨迹与搬运","title":"轨迹规划自变量","topic":"轨迹规划自变量","hint":"想一想如何表示每个时刻的关节位置。","explanation":"关节轨迹可写成随时间变化的函数，各关节共享时间轴。","mistake":"速度和加速度可由位置函数求导得到。"},{"id":"B-二-7","paper":"B","section":"二","number":7,"page":"2","type":"单选","points":2,"options":["圆弧","线性","重定位","1-3轴"],"prompt":"下列哪种不属于ABB IRB120工业机器人的运动方式(       )。","answer":[0],"module":"示教与安全","title":"IRB120 手动运动","topic":"IRB120 手动运动","hint":"区分示教器运动菜单和程序轨迹。","explanation":"按手动操纵菜单，线性、重定位和单轴组属于操纵方式。圆弧是程序轨迹类型。","mistake":"能用 MoveC 编程不等于有同名手动模式。"},{"id":"B-二-8","paper":"B","section":"二","number":8,"page":"2","type":"单选","points":2,"options":["jointtarget","tooldate","robotarget","wobjdate"],"prompt":"ABB机器人移动至目标位置后，可在程序数据中选择（      ）进行程序点的修改。","answer":[2],"module":"坐标与工具","title":"程序点数据","topic":"程序点数据","hint":"先看题目是否指常规位姿目标。","explanation":"原答 C 按常规位姿目标理解。原选项 robotarget 的规范拼写是 robtarget，MoveJ 使用这种目标。若指 MoveAbsJ 的关节位置目标，则应使用 jointtarget。","mistake":"原选项拼写保留，编写程序时应使用规范类型名。","discuss":true},{"id":"B-二-9","paper":"B","section":"二","number":9,"page":"2","type":"单选","points":2,"options":["仿真","基本","RAPID","建模"],"prompt":"在RobotStudio离线编程软件中，导入外围设备几何模型是选择（      ）功能选项。","answer":[1],"module":"选型与离线编程","title":"导入几何模型","topic":"导入几何模型","hint":"区分导入现有模型与创建几何体。","explanation":"按课内使用的 RobotStudio 中文界面，导入几何体位于“基本”选项卡，选 B。","mistake":"建模选项卡和导入现成文件是不同操作，版本翻译可能有别。"},{"id":"B-二-10","paper":"B","section":"二","number":10,"page":"2","type":"单选","points":2,"options":["jointtarget","tooldate","robotarget","wobjdate"],"prompt":"关节运动指令使用的目标点位数据类型为（      ）。","answer":[2],"module":"RAPID 基础","title":"关节运动目标","topic":"关节运动目标","hint":"区分普通关节运动与绝对关节运动。","explanation":"若指 MoveJ，按原答选 C。选项中的 robotarget 在 rob 后多写了一个 o，规范拼写为 robtarget。若指 MoveAbsJ，则选 A，目标类型为 jointtarget。","mistake":"题干没有写清指令，不能用同一数据类型概括二者。","discuss":true},{"id":"B-二-11","paper":"B","section":"二","number":11,"page":"2","type":"单选","points":2,"options":["Digital Input","Digital Output","Analog Output","Group Output"],"prompt":"以下（    ）代表数字输出信号。","answer":[1],"module":"信号与通信","title":"信号英文名称","topic":"信号英文名称","hint":"分别翻译信号性质和方向。","explanation":"Digital Output 表示数字输出。","mistake":"Group Output 是组输出，Analog Output 是模拟输出。"},{"id":"B-二-12","paper":"B","section":"二","number":12,"page":"2","type":"单选","points":2,"options":["B","Y","R","P"],"prompt":"工业机器人手腕的运动中，通常把手腕的翻转，用(       )表示。","answer":[2],"module":"选型与离线编程","title":"手腕翻转","topic":"手腕翻转","hint":"按 Roll、Pitch、Yaw 的常见缩写辨认。","explanation":"手腕翻转对应 Roll，常用 R 表示。","mistake":"Pitch 和 Yaw 是另两种转动。"},{"id":"B-二-13","paper":"B","section":"二","number":13,"page":"2","type":"单选","points":2,"options":["每个工件都必须定义一个工件坐标系","完全没必要定义工件坐标系","定义合适的工件坐标系，有利于工业机器人工作路径的偏移","定义工件坐标系就是设定一个工件的载荷和质量"],"prompt":"工业机器人创建工件坐标系的意义，下列说法正确的是(       )。","answer":[2],"module":"坐标与工具","title":"创建工件坐标系","topic":"创建工件坐标系","hint":"工件整体移动后如何保留相对路径？","explanation":"定义合适的工件坐标系可让目标相对工件表达，方便随工件整体偏移，选 C。原答 B 否定了这一用途。","mistake":"定义工件坐标系与设置质量不是一回事。"},{"id":"B-二-14","paper":"B","section":"二","number":14,"page":"2","type":"单选","points":2,"options":["抛光机器人","弧焊机器人","装配机器人","搬运机器人"],"prompt":"机器人作业过程分两类，一类是非接触式，一类是接触式。下面哪种机器人属于非接触式作业机器人(       )。","answer":[1],"module":"选型与离线编程","title":"非接触式作业","topic":"非接触式作业","hint":"看工艺作用是否需要机械接触。","explanation":"弧焊靠电弧跨越间隙传能，按原题分类为非接触式。","mistake":"搬运通常要抓取工件。"},{"id":"B-二-15","paper":"B","section":"二","number":15,"page":"2","type":"单选","points":2,"options":["圆心与起点","圆心和半径","两点定圆弧","三点定圆弧"],"prompt":"机器人确定圆弧轨迹的原理是（      ）。","answer":[3],"module":"轨迹与搬运","title":"确定圆弧","topic":"确定圆弧","hint":"把机器人当前位置也算进去。","explanation":"起点、弧上途经点和终点三个不共线点确定相应圆弧。","mistake":"仅有两端点时可能有多条不同圆弧。"},{"id":"B-三-1","paper":"B","section":"三","number":1,"page":"3","type":"填空","points":2,"fields":2,"perBlank":1,"prompt":"ABB机器人手动操作机器人运动一共有三种模式：________、重定位运动和________。","module":"示教与安全","topic":"三种手动运动","title":"三种手动运动","answer":[["单轴运动","单轴","关节运动","关节","轴运动","单轴模式","单轴运动模式","关节运动模式"],["线性运动","直线运动","线性","直线","线性运动模式","直线运动模式","线性模式","直线模式"]],"hint":"区分按轴调整和沿空间方向移动。","explanation":"除重定位外，单轴运动按关节调整，线性运动使 TCP 沿给定方向平移。两空可交换。","mistake":"不要把圆弧编程列入手动操纵方式。","swap":true},{"id":"B-三-2","paper":"B","section":"三","number":2,"page":"3","type":"填空","points":2,"fields":2,"perBlank":1,"prompt":"程序模块可包含程序数据、________、中断程序和________四种对象。","module":"RAPID 基础","topic":"模块中的对象","title":"模块中的对象","answer":[["过程","程序例行程序","过程例行程序","例行程序","子程序","PROC","procedure","过程(PROC)","例行程序(PROC)"],["函数","功能","功能函数","功能程序","函数例行程序","FUNC","function","函数(FUNC)","功能(FUNC)"]],"hint":"想一想无返回值和有返回值的两类例行程序。","explanation":"原答写“例行程序、功能”。按 RAPID 的分类，过程 PROC、函数 FUNC 和中断例行程序 TRAP 都属于例行程序，另有程序数据。兼容原答和规范名。","mistake":"把上位概念当成与中断程序平行的术语会混淆层级。","swap":true},{"id":"B-三-3","paper":"B","section":"三","number":3,"page":"3","type":"填空","points":2,"fields":2,"perBlank":1,"prompt":"tooldata数据的中文意思为________，工业机器人中的TCP指的是________。","module":"坐标与工具","topic":"工具数据与 TCP","title":"工具数据与 TCP","answer":[["工具数据","工具类型数据","工具坐标系数据","工具参数","工具数据类型"],["工具中心点 TCP","工具中心点","工具中心点(TCP)","工具中心","工具中心点位置","toolcenterpoint","工具中心点(Tool Center Point)","TCP工具中心点","机器人工具中心点","默认 tool0 时为法兰中心","法兰盘中心（默认 tool0）"]],"hint":"区分工具数据与工具上的一个参考点。","explanation":"tooldata 表示工具数据。TCP 指工具中心点。使用默认工具 tool0 时，TCP 位于机器人安装法兰中心。若按这一特例作答，需写明 tool0。","mistake":"“法兰中心”只给出了特定工具的 TCP 位置。换装并标定其他工具后，TCP 可以在笔尖、吸盘等工作端。","swap":false},{"id":"B-三-4","paper":"B","section":"三","number":4,"page":"3","type":"填空","points":2,"fields":2,"perBlank":1,"prompt":"ABB工业机器人中，设置负载参数时需要修改参数组主要是________、________，可通过例行程序进行这两组参数的测量。","module":"坐标与工具","topic":"负载测量参数","title":"负载测量参数","answer":[["mass","质量","重量","负载质量","工具质量","质量(mass)","mass(质量)"],["cog","重心","质心","重心位置","重心坐标","重心(cog)","cog(重心)","重心坐标值","质心位置","重心位置坐标","重心点","重心点坐标","重心位置(cog)"]],"hint":"一项描述量的大小，一项描述集中位置。","explanation":"mass 表示质量，cog 表示重心位置，两项顺序不限。","mistake":"不要把 TCP 的位置当成重心。","swap":true},{"id":"B-三-5","paper":"B","section":"三","number":5,"page":"3","type":"填空","points":2,"fields":2,"perBlank":1,"prompt":"偏移指令OFFS(P10, 50, 0, 100)中，数值50为________，数值100为________。","module":"坐标与工具","topic":"OFFS 分量","title":"OFFS 分量","answer":[["X 向偏移量","X方向偏移值","X轴偏移量","X方向偏移量","X轴方向偏移量","X轴方向的偏移量","X向偏移","X偏移量","X轴偏移","X方向","X轴","X","沿X轴平移50mm","X方向偏移50mm","X轴正方向偏移50mm","X轴偏移50mm"],["Z 向偏移量","Z方向偏移值","Z轴偏移量","Z方向偏移量","Z轴方向偏移量","Z轴方向的偏移量","Z向偏移","Z偏移量","Z轴偏移","Z方向","Z轴","Z","沿Z轴平移100mm","Z方向偏移100mm","Z轴正方向偏移100mm","Z轴偏移100mm"]],"hint":"先找基准点，再看三个数的排列顺序。","explanation":"以 P10 为基准，三个偏移量按工件坐标系的 X、Y、Z 顺序排列，单位为 mm。50 是 X 向偏移量，100 是 Z 向偏移量，中间的 0 表示 Y 不变。原卷误用花括号，题面已改为圆括号。","mistake":"两个偏移量不能交换，也不是绝对坐标。","swap":false},{"id":"B-四-1","paper":"B","section":"四","number":1,"page":"3","type":"简答","points":5,"prompt":"工业机器人的技术参数包括哪些？","module":"选型与离线编程","title":"主要技术参数","topic":"主要技术参数","answer":"自由度、定位精度、工作范围、速度和加速度、额定负载。","hint":"按构型、运动性能和载荷三方面列举。","explanation":"能到达、能定准、能按节拍运动和能承载都需要相应指标。","mistake":"定位精度与重复定位精度含义不同。","checks":["列出自由度和工作范围","列出定位、速度与加速度","列出承载能力"]},{"id":"B-四-2","paper":"B","section":"四","number":2,"page":"3","type":"简答","points":5,"prompt":"示教编程控制的优缺点是什么？","module":"选型与离线编程","title":"示教编程的利弊","topic":"示教编程的利弊","answer":"优点有操作直观、编程方便、装置简单。\n局限有占用设备、复杂路径修改困难、精度受示教质量影响、依赖操作熟练度。","hint":"从学习门槛、精度、修改和设备占用考虑。","explanation":"现场直接记录位置便于入门，也会把示教误差带入轨迹。","mistake":"只写优点或只写缺点都不完整。","checks":["说明直观和便利之处","说明精度、修改和人员技能限制"]},{"id":"B-四-3","paper":"B","section":"四","number":3,"page":"3","type":"简答","points":5,"prompt":"工业机器人离线编程技术的原理是什么？","module":"选型与离线编程","title":"离线编程原理","topic":"离线编程原理","answer":"建立机器人和工作环境的几何模型，离线规划轨迹，仿真检验可达性与碰撞，生成控制器程序，经受控传输和现场校验后使用。","hint":"从建模写到规划、仿真和程序交付。","explanation":"利用模型在离线环境中规划与检验轨迹，可减少对实际生产设备的占用。","mistake":"仿真通过不能替代现场安全验证。","checks":["建立环境与机器人模型","规划并生成运动程序","说明仿真检查与现场验证"]},{"id":"B-四-4","paper":"B","section":"四","number":4,"page":"3","type":"简答","points":5,"prompt":"ABB目前所能提供的现场总线的通讯方式分别由哪几种？","module":"信号与通信","title":"现场总线","topic":"现场总线","answer":"DeviceNet、PROFIBUS-DP、PROFINET、EtherNet/IP。","hint":"按课程使用的控制器和选件回忆工业通信名称。","explanation":"按本课教师卷列出四项。PROFIBUS DP 属于 PROFIBUS 体系。EtherNet/IP 的分隔符为正斜杠。","mistake":"不要把协议族和下属协议重复计数。实际支持情况取决于控制器、软件版本和通信选件。","checks":["核对主要通信名称","区分协议族和下属协议","说明版本及选件条件"]},{"id":"B-五-1","paper":"B","section":"五","number":1,"page":"4","type":"综合","points":15,"prompt":"请编写出下面轨迹的程序，使机器人TCP完成从当前位置向P1点到P2点，最终到达P3点的轨迹示教过程。","figure":"route","module":"轨迹与搬运","title":"P1 至 P3 轨迹","topic":"P1 至 P3 轨迹","answer":"MoveL p1,v200,z10,tool1\\WObj:=wobj1;\nMoveL p2,v100,fine,tool1\\WObj:=wobj1;\nMoveJ p3,v500,fine,tool1\\WObj:=wobj1;","hint":"从工具当前点开始，沿图读取每段速度，分清经过的转弯区与需要精确到达的点。","explanation":"原答采用两段 MoveL 和末段 MoveJ。P1 用 z10 过渡，P2、P3 用 fine。图中未规定工具、工件和末段插补类型，tool1、wobj1 与 MoveJ 是原答选法，须交代假设。","mistake":"z10 不保证经过 P1 中心或固定圆弧半径。MoveJ 也不保证 TCP 走出图中那条曲线。","checks":["目标依次是 p1、p2、p3","速度依次为 200、100、500 mm/s","说明 P1 的 10 mm 过渡和后两点的到点要求","解释运动类型与工具、工件假设，不能据示意图保证关节段轨迹"],"lesson":{"kind":"route","tokens":["p1","v200","z10","MoveL","p2","v100","fine","p3","v500","MoveJ","tool1","WObj","wobj1"],"steps":[{"title":"读起点和过渡区","body":"从当前位置向 p1，先读 200 mm/s。图上 10 mm 表示转弯区的线索，首段可在目标附近过渡。","lines":[1]},{"title":"第二段减速","body":"第二段目标是 p2，图上速度为 100 mm/s。按原答在这里停稳，注意到点参数与速度参数的次序。","lines":[2]},{"title":"检查末段要求","body":"最后到 p3，速度为 500 mm/s。原答按关节段理解。虚线只示意连接关系，无法推定真实 TCP 曲线。","lines":[3]}]},"video":{"kind":"route","id":"B-五-1","title":"轨迹示教过程","file":"videos/b51.mp4","fps":30,"cues":[{"start":0,"end":103,"line":1,"action":"趋近 p1  ·  提前过渡","info":"MoveL   v200   z10","round":0,"io":"","value":""},{"start":103,"end":249,"line":2,"action":"转向 p2  ·  减速停稳","info":"MoveL   v100   fine","round":0,"io":"","value":""},{"start":249,"end":327,"line":3,"action":"关节插补  ·  到达 p3","info":"MoveJ   v500   fine","round":0,"io":"","value":""}]}},{"id":"B-五-2","paper":"B","section":"五","number":2,"page":"4","type":"综合","points":15,"prompt":"简述工业机器人系统正确开机和关机顺序。","module":"示教与安全","title":"系统开机与关机","topic":"系统开机与关机","answer":"按本题给出的课程系统理解。\n开机　线路总电源 → 机器人系统电源 → 机器人控制柜电源开关。\n正常关机　关闭机器人系统 → 关闭控制柜电源开关 → 关闭机器人系统电源 → 关闭线路总电源。","hint":"先把三个供电层级列清，再想正常关机时哪些动作要在断电前完成。","explanation":"开机顺序由上游向设备端推进。正常关机先完成系统关闭，再按原答的层级依次断电。","mistake":"只写颠倒开机顺序，会漏掉系统关闭。此处是课堂顺序，不能替代现场设备规程。","checks":["开机三个电源层级顺序正确","正常关机第一步先关闭系统","依次核对控制柜、系统电源、线路总电源"],"lesson":{"kind":"power","tokens":["线路总电源","系统电源","控制柜","系统关闭"],"steps":[{"title":"划出三个层级","body":"按原答的课堂系统，先辨认供电上游、机器人系统和具体控制柜。","lines":[1]},{"title":"开机方向","body":"沿着供电关系由外向内读图。核对每一级的上游是否已经供电。","lines":[2]},{"title":"关机前的独立步骤","body":"当系统仍有电时先完成正常关闭。这一步和随后切断各级电源分开考虑。","lines":[3]},{"title":"复查关机顺序","body":"系统正常关闭后，按由设备端回到上游的方向检查。实际操作须遵循设备和现场规程。","lines":[4]}]},"video":{"kind":"power","id":"B-五-2","title":"系统开机与关机","file":"videos/b52.mp4","fps":30,"cues":[{"start":0,"end":85,"line":1,"action":"接通线路总电源","info":"先接通上级线路","round":0,"io":"100","value":""},{"start":85,"end":170,"line":2,"action":"接通机器人系统电源","info":"再接通系统供电","round":0,"io":"110","value":""},{"start":170,"end":255,"line":3,"action":"接通控制柜电源开关","info":"最后接通控制柜","round":0,"io":"111","value":""},{"start":255,"end":373,"line":4,"action":"关闭机器人系统","info":"在示教器界面正常关闭系统","round":0,"io":"111","value":""},{"start":373,"end":458,"line":5,"action":"关闭控制柜电源开关","info":"系统已关闭，再断控制柜","round":0,"io":"110","value":""},{"start":458,"end":543,"line":6,"action":"关闭机器人系统电源","info":"然后断开系统供电","round":0,"io":"100","value":""},{"start":543,"end":628,"line":7,"action":"关闭线路总电源","info":"最后断开上级线路","round":0,"io":"000","value":""}]}}],"sets":[{"name":"精选 6 题","ids":["A-四-1","A-五-1","A-六-1","B-四-3","B-五-1","B-五-2"]},{"name":"A 卷大题","ids":["A-四-1","A-四-2","A-四-3","A-五-1","A-六-1"]},{"name":"B 卷大题","ids":["B-四-1","B-四-2","B-四-3","B-四-4","B-五-1","B-五-2"]}],"teacherEditions":["02120414","02120214"]}</script>
+<script>
+'use strict';
+const figures={
+ pendant:{alt:'A 卷原图，示教器正面和背面 A 至 H 引线',data:'images/pendant.png'},
+ stack:{alt:'A 卷原图，搬运工作台照片，上排标号 1 至 4，下排 5 至 8',data:'images/stack.png'},
+ route:{alt:'B 卷原图，从当前位置向 p1、p2、p3，标有速度和转弯区',data:'images/route.png'}
+}
+function diagram(name){
+ const f=figures[name]
+ return '<img class="scan '+name+'" alt="'+f.alt+'" src="'+f.data+'">'
+}
+
+// RAPID tokens remain ordinary selectable text. Keep whitespace and original line numbers.
+const tokenRE=/\b[A-Za-z][A-Za-z0-9_]*\b|(?:\B-|\b)\d+(?:\.\d+)?|___|:=|[<>*+=-]/g
+const codeTokens=s=>[...s.matchAll(tokenRE)].filter(m=>m[0]!=='___')
+function clickable(t,line=0,col=0,desc=''){
+ return '<button type="button" class="lex" data-word="'+esc(t)+'" data-line="'+line+'" data-col="'+col+'" data-src="'+esc(desc)+'" aria-label="解释 '+esc(t)+'">'+esc(t)+'</button>'
+}
+function codeMarkup(s,answer=false,active=[]){
+ return s.split('\n').map((raw,i)=>{
+  let start=0,inner=''
+  if(!raw.trim().startsWith('!'))for(const m of codeTokens(raw)){
+   const text=m[0],src=raw.trim()
+   if(!/^[A-Za-z0-9_():=,; .…+*<>\\-]*$/.test(src))continue
+   inner+=esc(raw.slice(start,m.index)).replace(/,/g,',<wbr>').replace(/\\/g,'<wbr>\\')+clickable(text,i+1,m.index,raw)
+   start=m.index+text.length
+  }
+  return '<span class="logical'+(active.includes(i+1)?' lit':'')+'">'+inner+esc(raw.slice(start))+'</span>'
+ }).join('\n')
+}
+const termData={
+ MoveL:['直线运动','按直线路径把工具中心点 TCP 移向目标，速度、到点方式、工具数据接在目标后。','指令的目标可以由 Offs 算出。转弯区附近会发生过渡。'],
+ MoveJ:['关节运动','各关节协调到达指定目标位姿，使用 robtarget。','不保证 TCP 沿图示线段或圆弧移动。'],
+ Offs:['计算偏移目标','依次给出基准点和工件坐标系中的 X、Y、Z 偏移量，单位 mm。返回一个新目标。','速度等运动参数要放在 Offs 的右括号外。函数本身不执行移动。'],
+ fine:['精确到达','要求到达目标并停稳，然后继续。','精停不规定额外等待多久。'],
+ tool0:['默认工具','TCP 位于安装法兰中心，使用默认工具数据。','实际安装的工具可能需要专门标定。'],
+ tool1:['工具数据','原答示例中已定义的工具，确定所用 TCP 和负载等数据。','图上没有规定唯一工具名。'],
+ WObj:['工件参数','用反斜杠引出可选工件参数，指定目标所依据的工件数据。','放在工具参数之后，注意反斜杠方向。'],
+ wobj1:['工件数据','原答假设已定义该工件对象，用于解释三个目标点的位置与姿态。','工件对象与工具的数据类型不同。'],
+ ':=':['指定参数值','将 wobj1 绑定给可选参数 WObj。','左边为参数名，右边为数据名。'],
+ PROC:['过程声明','声明一段过程，名称之后的空括号表示没有形参。','定义过程与调用过程的写法不同。'],
+ Main:['主过程名','此框架把主过程命名为 Main。','保留给定框架，五条语句都写在过程内部。'],
+ ENDPROC:['过程结束','ENDPROC 与 PROC 配对，表示当前过程结束。','这是一个完整的关键字，不能在中间加空格。'],
+ PHome:['起止点','题中起止所用的示教目标，实际坐标未给出。','不能自动假设为工件坐标的零点。'],
+ P10:['固定取料点','按原答思路，每一轮在同一个取料高度取得一片，假设下一片已补到位。','原图上的 1 并没有明确对应程序点 P10。'],
+ P50:['首片放置基准','假设首片直接落在 P50，沿工件 +Z 向上叠放。','点名中的 50 不代表高度为 50 mm。'],
+ FOR:['计数循环','按已知搬运次数控制循环，包含首尾两次。','本题省略 STEP，每轮加 1。'],
+ FROM:['循环起点','进入循环时从 i = 1 开始。','初值为 1，首片下方仍然是 0 片。'],
+ TO:['循环终点','本题取到 i = 5 这一轮后才退出。','最后一轮不能漏掉。'],
+ DO:['循环体开始','从这里开始执行每轮的取放动作。','与 DO11 名字里的数字输出缩写含义不同。'],
+ ENDFOR:['循环收尾','还有下一片时返回循环体，五轮结束再执行回程。','回 Home 要在循环之后。'],
+ i:['圆片序号','从 1 到 5 的无量纲计数变量。每取放一片，下一轮序号加 1。','第 i 片下方已有 i−1 片。'],
+ DO11:['吸盘打开信号','按题设，吸附时请求 DO11 为 1，释放前先将它清为 0。','此处给出的是输出命令，不能代替吸附反馈。'],
+ DO12:['吸盘关闭信号','关闭时请求 DO12 为 1。重新吸附之前先撤销关闭信号。','请按题干写 DO12，注意字母 O 和数字 0。'],
+ Set:['数字输出置位','把指定输出置为 1，保持到下一次写入。','先撤销相反的请求，避免两路同时有效。'],
+ Reset:['数字输出复位','把指定输出清为 0。','撤销原命令后还需按题意发出另一路请求。'],
+ WaitTime:['定时等待','按秒等待。原答在吸附和释放后各等待 2 秒。','定时不等于已收到动作完成的反馈。'],
+ '-':['计算已放数量','用当前圆片序号减去首片序号。','第一轮已有片数是 0。'],
+ '*':['相乘','已放片数乘单片厚度，得到放料的 Z 偏移量。','先算减法，再乘厚度。'],
+ 线路总电源:['供电上游','课堂模型中位于系统电源和控制柜之前。','正常关机时最后才断开上游。'],
+ 系统电源:['中间供电层','连接线路总电源与控制柜电源。','电源和系统软件是不同层次。'],
+ 控制柜:['设备端供电','按原卷顺序，控制柜电源开关位于最内层。','正常关闭系统后再按规程断电。'],
+ 系统关闭:['关机前的步骤','保持所需供电，先按设备规定完成系统关闭。','程序停止、急停和系统正常关机含义不同。']
+}
+function describe(q,part,s){
+ const {word:t,src='',col=0,line=0}=part,kind=q.lesson.kind
+ const cycle=kind==='stack',distance=s*2
+ const st=q.lesson.steps[s]
+ let info=termData[t]
+ let context=st.title+'。'+st.body
+ if(/^v\d+$/i.test(t))info=['TCP 编程速度',t+' 表示 TCP 平移速度分量为 '+t.slice(1)+' mm/s。'+(cycle?'这是原答选用的示例速度。':''),'实际瞬时速度还受到加减速与运动约束影响。']
+ if(/^z\d+$/i.test(t))info=['转弯区',t+' 的名义 TCP 区域值为 '+t.slice(1)+' mm，允许在目标附近平滑过渡。','它不规定精确圆弧半径，也不是等待时间。']
+ if(/^p[123]$/i.test(t))info=['位置目标',kind==='square'?'P1 是正方形起点，也是各顶点计算所依据的基准。':'图中第 '+t.slice(1)+' 个目标位姿，需预先示教或定义。','点名表示目标，不代表轴坐标。']
+ if(kind==='square'){
+   if(t==='100'||t==='0')info=['偏移分量',t==='100'?'单边为 100 mm，正方向取正值。':'这个轴相对基准没有偏移。','位移与位姿的绝对坐标不同。']
+   context=line===8?'第 5 空在正方形闭合后执行。按参考解用 MoveJ 返回 PHome。':line===9?'ENDPROC 在回程之后，五空均写在过程内。':line===1?'本题使用 Main 作为过程名，五空均在其中。':line===2?'程序开始时的定位语句。与第 8 行的回程对照。':line===3?'先到 P1，随后四条边均以它为基准。':'第 '+(s+1)+' 条边 · '+['沿 +X 离开 P1','沿 +Y 到对角顶点','沿 −X 返回起点同一列','沿 −Y 闭合到 P1'][s]+'。各边均长 100 mm。'
+ }
+ if(cycle){
+   if(t==='1')info=src.includes('i-1')?['已放片数','i 减 1 表示下方已经放好的片数。','首片偏移从 0 起算。']:['起始序号','首轮从 1 起算。','序号与层间隔数相差 1。']
+   if(t==='5')info=['上界','计数到 5，共取放五次。','终值这一轮仍然要执行。']
+   if(t==='0')info=['水平偏移','在计算该点时，保持原基准的 '+(src.slice(0,col).split(',').length===2?'X':'Y')+' 坐标不变。','偏移量为零不等于绝对坐标为零。']
+   if(t==='50')info=['上方点的偏移','按示例，从所在语句的基准点沿工件 +Z 方向偏移 50 mm。','两基准高度未给，不能断言两点等高，也不能据此断定安全净空。']
+   if(t==='2')info=src.includes('WaitTime')?['等待时长','这里是 2 s，即 2000 ms。','不是 2 mm。']:src.includes('Offs')?['圆片厚度','此处每片增加 2 mm。','不是等待时间。']:['厚度与等待','厚度为 2 mm，每次定时等待为 2 s，单位取决于语句。','不能把厚度当作时长。']
+   context='第 '+(s+1)+' 轮，已放 '+s+' 片。相对 P50 的 ΔZ = '+s+' × 2 = '+distance+' mm。'
+   if(src.includes('Offs(P10')&&['Offs','P10','50','0'].includes(t))context='第 '+(s+1)+' 轮，从取料基准 P10 算上方点。ΔX = 0，ΔY = 0，ΔZ = 50 mm。'
+   if(src.includes('Offs(P50,0,0,50)')&&['Offs','P50','50','0'].includes(t))context='第 '+(s+1)+' 轮，P50 上方的目标偏移固定为 50 mm。与本轮放料点的高度差为 '+(50-distance)+' mm。'
+   if(line===1){context='循环前准备段。第 01 行先移至初始位 PHome，此时还没有进入 FOR 循环。'}else if(line===2&&src.includes('Offs(P10')){
+    context='循环前准备段。第 02 行只执行一次。从 PHome 直线到 P10 上方的过渡点，ΔX = 0，ΔY = 0，ΔZ = 50 mm。进入 FOR 后，第 4 行才下降取料。'
+   }else if(!line&&s===0&&['PHome','P10','Offs','50'].includes(t)){
+    context='首次取料前先从 PHome 到 P10 上方 50 mm，再进入循环。工件坐标系 +Z 向上，50 mm 是示例偏移。'
+   }
+   if(['Set','Reset','DO11','DO12'].includes(t))context+='吸附时 DO11/DO12 为 1/0，释放时为 0/1。'
+   if(t==='WaitTime'||src.includes('WaitTime'))context+='到本轮结束累计定时 '+(s+1)*4+' s，未含运动。'
+ }
+ if(kind==='route')context='第 '+(s+1)+' 段 → p'+(s+1)+'，'+[200,100,500][s]+' mm/s。'+st.body
+ if(!info)info=['本题名称',t+' 在本题中按已声明的数据使用。','核对大小写之外的拼写和参数位置。']
+ return {name:info[0],text:info[1],error:info[2],context}
+}
+
+
+// One anonymous, timestamped event per mistake, solution view, or subsequent attempt.
+const notebookFormat='robot-study-02120307-original-1'
+let archive=false
+function initializeNotebook(){state.notebook??={}}
+function recordEvent(x,t){
+ const book=state.notebook??={}
+ let list=book[x.id]
+ const outcome=x.out
+ if(!list){
+   if(!['bad','no','peek'].includes(outcome))return
+   list=book[x.id]=[]
+ }
+ if(outcome==='pending')return
+ const stamp=Math.max(t,(list.at(-1)?.[0]||0)+1)
+ list.push([stamp,outcome])
+}
+function isPending(events){
+ for(let i=events.length-1;i>=0;i--){
+  const type=events[i][1]
+  if(type!=='help')return type!=='good'&&type!=='yes'
+ }
+ return true
+}
+function historyItems(mastered){
+ return Q.filter(q=>state.notebook?.[q.id]&&isPending(state.notebook[q.id])!==mastered)
+  .sort((a,b)=>state.notebook[b.id].at(-1)[0]-state.notebook[a.id].at(-1)[0])
+}
+function summaryFor(q){
+ const entries=state.notebook[q.id]
+ const mistakes=entries.filter(([,v])=>v==='bad'),self=entries.filter(([,v])=>v==='no')
+ const reviewed=entries.filter(([,v])=>v==='peek')
+ const showDate=e=>new Date(e[0]).toLocaleString('zh-CN',{hour12:false})
+ const counted=(openQ(q)?'自评未掌握 '+self.length:'答错 '+mistakes.length)+' 次　查看答案 '+reviewed.length+' 次'
+ const last=mistakes.length?'最近答错 '+showDate(mistakes.at(-1)):self.length?'最近自评未掌握 '+showDate(self.at(-1)):reviewed.length?'最近查看 '+showDate(reviewed.at(-1)):''
+ return counted+(last?'<br>'+last:'')
+}
+function notebook(){
+ const pending=historyItems(false),past=historyItems(true),arr=archive?past:pending
+ const name=archive?'已掌握':'待巩固'
+ const controls=btn('historyTab','待巩固 '+pending.length,archive?'':'chosen','pending')+btn('historyTab','已掌握 '+past.length,archive?'chosen':'','past')
+ const rows=arr.map(q=>'<div class="entry noteRow">'+btn('one','<span class="mono">'+q.id+'</span><span>'+esc(q.title)+'<small>'+summaryFor(q)+'</small></span>','row',q.id)+btn('solution','看解析','link',q.id)+'</div>').join('')
+ const empty='<div class="empty">'+icon('errors')+'<h2>'+(archive?'还没有已掌握的历史题':'暂无待巩固题目')+'</h2><p class="muted">'+(archive?'独立答对或自评掌握后，错题会转到这里。':'作答错误、自评未掌握和主动查看答案分别记录。')+'</p>'+btn(live()?'go':'short',live()?'继续练习':'开始短练','primary','quiz')+'</div>'
+ show('errors','<section class="review"><div class="titleRow"><h1>错题本</h1><div class="actions">'+btn('home','返回首页','secondary')+(arr.length?btn('repeat','重练'+name+' · '+arr.length,'primary','errors'):'')+'</div></div><div class="bookActions"><div class="switch">'+controls+'</div><div>'+btn('exportBook','备份')+btn('importBook','导入')+'<input type="file" accept=".json,application/json" hidden id="bookFile"></div></div><p class="small">点题目可单独练习。独立答对或自评掌握后转入历史，提示后答对仍需巩固。</p><p class="small shared">'+(volatile?'当前无法自动保存，请离开前手动备份。':'自动保存在本机。')+'共用电脑和浏览器可能共用记录，换设备需自行导入。仅导入原题版错题备份。</p>'+(arr.length?'<div class="list">'+rows+'</div>':empty)+'</section>')
+ $('#bookFile').onchange=async e=>{
+   const file=e.target.files[0]
+   if(!file)return
+   e.target.value=''
+   try{
+    if(file.size>10*1024*1024)throw Error()
+    const imported=checkedBackup(JSON.parse(await file.text()))
+    const n=Object.keys(imported).length
+    if(!n){announce('此备份中没有错题');return}
+    confirmDo('合并错题记录？','备份中有 '+n+' 道题。按题号合并并去重，保留较新的结果。当前草稿、收藏和练习组不变。','合并记录',()=>{
+      const count=mergeHistory(imported)
+      notebook()
+      announce(count?'已合并 '+count+' 道题的历史':'没有新的记录，原记录已保留')
+    })
+   }catch{announce('导入失败。请使用原题版导出的有效 JSON 备份，原记录未改动。')}
+ }
+}
+function checkedBackup(d){
+ if(!d||d.format!==notebookFormat||!d.entries||Array.isArray(d.entries)||typeof d.entries!=='object'||Object.keys(d).length!==2)throw Error()
+ const validated={}
+ for(const [id,events] of Object.entries(d.entries)){
+  const q=byId(id)
+  if(!q||!Array.isArray(events)||!events.length||events.length>50000)throw Error()
+  let first=true,prev=-1
+  const kinds=openQ(q)?['no','peek','yes']:['bad','peek','good','help']
+  const out=[]
+  for(const e of events){
+   if(!Array.isArray(e)||e.length!==2||!kinds.includes(e[1])||!Number.isSafeInteger(e[0]))throw Error()
+   const [t,k]=e
+   if(first&&!['bad','no','peek'].includes(k))throw Error()
+   if(t<946684800000||t>Date.now()+300000)throw Error()
+   if(t<prev||t===prev&&out.at(-1)[1]!==k)throw Error()
+   if(t!==prev)out.push([t,k])
+   prev=t;first=false
+  }
+  validated[id]=out
+ }
+ return validated
+}
+function mergeHistory(entries){
+ const book={...state.notebook},recordMap={...state.rec}
+ let count=0
+ for(const [id,extra] of Object.entries(entries)){
+  const local=book[id]||[], map=new Map(extra)
+  for(const [time,k] of local)map.set(time,k)
+  const v=recordMap[id],newest=extra.at(-1)[0]
+  if(v&&v.t>=newest&&['good','yes','bad','peek','no','help'].includes(v.last)&&!local.some(e=>e[0]>=v.t))map.set(v.t,v.last)
+  const joined=Array.from(map).sort((a,b)=>a[0]-b[0])
+  if(JSON.stringify(joined)===JSON.stringify(local))continue
+  book[id]=joined
+  const [t,k]=joined.at(-1)
+  const last=v&&v.t>=t?v.last:k
+  recordMap[id]={...v,last,t:Math.max(v?.t||0,t),solo:!!v?.solo||joined.some(e=>e[1]==='good'),retry:isPending(joined)}
+  count++
+ }
+ state.notebook=book;state.rec=recordMap;save()
+ return count
+}
+function historyAction(d,v){
+ if(d==='historyTab'){archive=v==='past';notebook();return true}
+ if(d==='exportBook'){
+   const data=JSON.stringify({format:notebookFormat,entries:state.notebook||{}})
+   const url=URL.createObjectURL(new Blob([data],{type:'application/json'}))
+   const link=document.createElement('a')
+   link.href=url;link.download='原卷练习室-错题-'+new Date().toISOString().slice(0,10)+'.json'
+   document.body.append(link);link.click();link.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),10000)
+   return true
+ }
+ if(d==='importBook'){$('#bookFile').click();return true}
+ if(d==='solution'){
+   const q=byId(v)
+   for(const r of [run(),state.returnRun,state.lastDirect,...Object.values(state.singles||{})]){
+     const item=r?.items.find(x=>x.id===v&&!x.out)
+     if(item){item.hint=true;item.hideHint=true}
+   }
+   save()
+   const key=solution(q)
+   modal(v+' · '+esc(q.title),'<p>'+esc(q.prompt)+'</p>'+(q.options?'<ol type="A">'+q.options.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>':'')+(q.figure?diagram(q.figure):'')+(q.code?'<pre class="plainCode">'+esc(q.code)+'</pre>':'')+'<h3>参考答案</h3><pre class="plainCode">'+esc(key)+'</pre><p>'+esc(q.explanation)+'</p><p><b>易错点</b>　'+esc(q.mistake)+'</p>'+btn('one','重练此题','primary',q.id),'directory')
+   return true
+ }
+ return false
+}
+
+const reader=document.querySelector('#reader')
+const examTypes=['判断','单选','填空','简答','程序填空','编程','综合' ]
+const typeName=t=>({单选:'单项选择题'}[t]||t+'题')
+const typeIcons=['M4 13l5 5L20 6','M12 3a9 9 0 1 0 .01 0M12 9a3 3 0 1 0 .1 0','M3 19h18M5 13l8-8 4 4-8 8H5ZM15 3l2-2 4 4-2 2','M3 4h18v13H9l-5 4V4Zm5 5h9m-9 4h6','M8 5H4v14h4m8 0h4V5h-4M9 15h6','M7 6l-5 6 5 6m10-12 5 6-5 6m-3-15-4 18','M12 2 2 8l10 6 10-6ZM2 12l10 6 10-6M2 16l10 6 10-6','M4 6l2 2 4-5m3 3h8M4 16l2 2 4-5m3 3h8']
+let byModule=false,packIndex=0
+function homeCatalog(){
+ const switcher=btn('by','考试题型',byModule?'':'chosen','type','aria-pressed="'+!byModule+'"')+btn('by','知识专项',byModule?'chosen':'','module','aria-pressed="'+byModule+'"')
+ const cards=(byModule?db.modules:examTypes).map((m,i)=>{
+   const list=byModule?mod(i):Q.filter(q=>q.type===m)
+   const img=byModule?icon('a'+i):'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+typeIcons[i]+'"/></svg>'
+   return btn(byModule?'module':'type','<span class="pic">'+img+'</span><span class="sum"><strong>'+esc(byModule?m:typeName(m))+'</strong>'+(byModule?'<small>'+tips[i]+'</small>':'')+'</span><span class="num"><b>'+total(list,rec)+'</b> / '+list.length+'</span>'+icon('right'),'mod',byModule?i:m)
+ }).join('')
+ return '<div id="catalog"><div class="featured">'+btn('sets','<span class="group">'+icon('grid')+'<strong>大题精练</strong></span><span class="setPick">精选 6 题　·　按卷可选'+icon('right')+'</span>','packOpen')+btn('direct','<b>A-六-1</b> 圆片码垛'+icon('next'),'quick','A-六-1')+btn('films','<span>▶</span> 大题视频精讲','filmList')+btn('mixed','综合练习 · 20 题','miniMix')+'</div><div class="sect"><div class="switch">'+switcher+'</div>'+btn('custom',icon('filter')+'自选题量','link')+'</div><div class="modules '+(byModule?'':'types')+'">'+cards+'</div></div>'
+}
+function pickList(list){
+ return '<div class="picklist">'+list.map(q=>btn('direct','<b>'+q.id+'</b><span>'+esc(q.title)+'</span><small>'+(meanings[rec(q)?.last]||q.type+'题')+'</small>'+icon('right'),'pickRow',q.id)).join('')+'</div>'
+}
+function collections(){
+ const set=db.sets[packIndex],qs=set.ids.map(byId)
+ modal('大题精练','<div class="switch packs">'+db.sets.map((group,i)=>btn('pack',group.name,i===packIndex?'chosen':'',i,'aria-pressed="'+(i===packIndex)+'"')).join('')+'</div><p class="small">'+['按原卷题号练习，包含示教器读图、路径、码垛及系统操作。','3 道简答、1 道程序填空和 1 道编程。','4 道简答和 2 道综合。'][packIndex]+'</p>'+pickList(qs)+'<div class="actions">'+btn('startSet','开始这组 · '+qs.length+' 题'+icon('next'),'primary')+'</div>','directory')
+}
+function directoryAction(d,v){
+ if(d==='paper'){
+   const list=Q.filter(q=>q.paper===v)
+   launch(v+' 原卷 · 100 分',list,list.length,true)
+ }else if(d==='by'){
+  byModule=v==='module'
+  $('#catalog').outerHTML=homeCatalog()
+  $('#catalog .chosen').focus({preventScroll:true})
+ }else if(d==='type'){
+  const qs=Q.filter(q=>q.type===v)
+  modal(typeName(v)+' · '+qs.length,'<div class="line pickControls"><span class="muted">点题目单练</span>'+btn('startType','按序练习'+icon('next'),'primary',v)+'</div>'+pickList(qs),'directory')
+ }else if(d==='sets'){packIndex=0;collections()}
+ else if(d==='pack'){packIndex=+v;collections();box.querySelector('.chosen').focus()}
+ else if(d==='startSet'){box.close();const set=db.sets[packIndex];launch('大题精练 · '+set.name,set.ids.map(byId),set.ids.length,true)}
+ else if(d==='startType'){box.close();const arr=Q.filter(q=>q.type===v);launch(typeName(v),arr,arr.length,true)}
+ else if(d==='direct'){
+  box.close()
+  directQuestion(v)
+ }else return historyAction(d,v)
+ return true
+}
+function forgetHash(){
+ if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+}
+function directQuestion(id){
+ if(!byId(id))return
+ if(reader.open)reader.close()
+ if(box.open)box.close()
+ const existing=run()?.items.findIndex(x=>x.id===id)??-1
+ if(existing!==-1&&!run().ended){run().pos=existing;quiz();return}
+ if(!run()?.direct&&run()&&(live()||run().items.some(x=>x.out==='pending')))state.returnRun=run()
+ const drafts=state.singles??={}
+ for(const r of [state.lastDirect,run()]){
+   if(r?.direct&&r.items.some(x=>!x.out&&!r.ended||x.out==='pending'))drafts[r.items[0].id]=r
+ }
+ delete state.lastDirect
+ if(drafts[id]){state.run=drafts[id];delete drafts[id];state.run.pos=0}
+ else state.run={direct:true,name:byId(id).title,pos:0,ended:false,items:[createItem(byId(id))]}
+ quiz()
+}
+function fromHash(){
+ let id
+ try{id=decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/^([AB])-(\d)-(\d+)$/,(_,p,s,n)=>p+'-'+'一二三四五六'[s-1]+'-'+n)}catch{return false}
+ if(!byId(id))return false
+ forgetHash();directQuestion(id);return true
+}
+const lessonBtn=(mode,label,cl='',val='',extra='')=>'<button type="button" data-study="'+mode+'" data-index="'+val+'" class="'+cl+'" '+extra+'>'+label+'</button>'
+const copyButton=()=>lessonBtn('copy','复制参考解','copy')
+const hasParams=(q,x)=>q.lesson?.tokens?.length||availableSource(q,x)
+function studyBar(q,x){
+ const controls=q.lesson?lessonBtn('demo','思路演示','guideStart','','title="作答前使用按提示记录"')+(hasParams(q,x)?lessonBtn('params','参数说明','','','title="作答前使用按提示记录"'):''):''
+ return '<div class="studyBar">'+(q.video?btn('film','▶ 视频精讲','filmSmall'):'')+controls+lessonBtn('question',q.figure?'题目与题图':'查看题目','pull')+'</div>'
+}
+function pinnedQuestion(q){
+ if(!q.figure)return ''
+ return lessonBtn('question',diagram(q.figure)+'<span>对照题目与图 '+icon('zoom')+'</span>','pin')
+}
+let viewer=null,timer=null
+function halt(){clearInterval(timer);timer=null}
+function showGuide(tab,part=null){
+ if(!run())return
+ const x=current(),q=byId(x.id)
+ if(tab!=='question'&&!q.lesson)return
+ if(viewer&&(!reader.open||viewer.x!==x)){halt();viewer=null}
+ if(!viewer){
+   viewer={x,q,tab,step:Math.min(x.demoStep||0,(q.lesson?.steps.length||1)-1),scale:1,scroll:{},anchor:document.activeElement,y:scrollY,part:null}
+   reader.showModal()
+   document.documentElement.classList.add('reading')
+ }else viewer.scroll[viewer.tab]=$('.readerBody')?.scrollTop||0
+ halt()
+ viewer.tab=tab
+ if(tab!=='question'&&!x.out&&!run().ended&&!x.hint){
+    x.hint=true;x.hideHint=true
+    const hint=$('[data-do="hint"]')
+    if(hint)hint.innerHTML=icon('hint')+'展开提示'
+    save()
+ }
+ if(part)viewer.part=part
+ paint()
+ reader.querySelector('[data-study="'+tab+'"]')?.focus({preventScroll:true})
+}
+reader.addEventListener('close',()=>{
+ if(reader.open)return
+ halt()
+ const prior=viewer;viewer=null
+ reader.innerHTML=''
+ document.documentElement.classList.remove('reading')
+ if(prior?.anchor?.isConnected){
+  prior.anchor.focus({preventScroll:true})
+  window.scrollTo(0,prior.y)
+ }
+})
+function availableSource(q,x){
+ if(x.out&&q.lesson&&q.lesson.kind!=='power')return q.answer
+ return q.code||''
+}
+function questionPanel(q,x){
+ const fig=q.figure?'<div class="questionPlot">'+diagram(q.figure)+'</div><div class="zoomButtons">'+lessonBtn('smaller','−','adjust','','aria-label="缩小"')+lessonBtn('fit','适应宽度')+lessonBtn('bigger','＋','adjust','','aria-label="放大"')+'</div>':''
+ const code=q.code?snippet(q.code):''
+ const choices=q.options?'<ol class="originalOptions" type="A">'+x.order.map(k=>'<li>'+esc(q.options[k])+'</li>').join('')+'</ol>':''
+ const compare=x.out&&typeof q.answer==='string'?'<section class="sideReference"><div class="line"><strong>参考解</strong>'+copyButton()+'</div><div class="reference">'+codeMarkup(q.answer,true)+'</div></section>':''
+ return '<div class="compare '+(compare?'dual':'')+'"><div class="factsPanel">'+fig+q.prompt.split('\n').map(t=>'<p>'+esc(t)+'</p>').join('')+code+choices+'</div>'+compare+'</div>'
+}
+function chipRow(q){
+ return '<div class="chips">'+(q.lesson.tokens||[]).map(t=>clickable(t)).join('')+'</div>'
+}
+function paramPanel(q,x){
+ const answerCode=x.out&&q.lesson.kind!=='power'
+ const source=answerCode?q.answer:availableSource(q,x)
+ const list=q.lesson.tokens||[]
+ let part=viewer.part
+ if(!part){
+  const first=source?codeTokens(source)[0]:null
+  if(first)part={word:first[0],line:1,col:first.index,src:source.split('\n')[0]}
+  else if(list.length)part={word:list[0],src:'',line:0}
+ }
+ viewer.part=part
+ return '<div class="paramGrid"><div class="paramSource"><p class="overline">'+(source?q.options?'按选项顺序列出 · 点代码辨用法':answerCode?'参考解 · 点击名称或数值':'点击代码中的名称或数值':'选择本题参数')+'</p>'+(source?'<div class="reference">'+codeMarkup(source,true,q.lesson.steps[viewer.step].lines)+'</div>':'')+chipRow(q)+'</div><div id="explain" aria-live="polite">'+explain()+'</div></div>'
+}
+function explain(){
+ const {q,step,part}=viewer
+ if(!part)return '<h3>'+esc(q.lesson.steps[step].title)+'</h3><p>'+esc(q.lesson.steps[step].body)+'</p>'
+ const d=describe(q,part,step)
+ return '<div class="termIntro"><span>'+esc(part.word)+'</span><b>'+esc(d.name)+'</b></div><p>'+esc(d.text)+'</p><div class="substitution"><b>代入本题</b><p>'+esc(d.context)+'</p></div><p class="trap"><b>易错点</b>　'+esc(d.error)+'</p>'+(stepButtons(false))
+}
+function stepButtons(play=true){
+ const {q,step}=viewer,n=q.lesson.steps.length
+ return '<div class="stepsNav">'+lessonBtn('prev','上一步','','',step===0?'disabled':'')+
+ (play?lessonBtn('play',timer?'暂停':'播放','play'):('<span>'+(q.lesson.kind==='stack'?'轮 ':'')+(step+1)+' / '+n+'</span>'))+
+ lessonBtn('next','下一步','','',step===n-1?'disabled':'')+(play?lessonBtn('reset','重来','reset'):'')+'</div>'
+}
+function paint(){
+ const {q,tab,x}=viewer
+ const tabs=q.lesson?[['demo','思路演示'],...(hasParams(q,x)?[['params','参数说明']]:[]),['question',q.figure?'题目与题图':'查看题目']]:[['question','查看题目']]
+ reader.className='tab-'+tab
+ reader.innerHTML='<div class="readerHead"><div><span class="mono">'+q.id+'</span><h2 id="readerTitle">'+esc(q.title)+'</h2></div>'+lessonBtn('hide',icon('close'),'dismiss','','aria-label="收起并返回原处"')+'</div><div class="readerTabs">'+tabs.map(([k,t])=>lessonBtn(k,t,k===tab?'selected':'','', 'aria-pressed="'+(k===tab)+'"')).join('')+'</div><div class="readerBody">'+(tab==='question'?questionPanel(q,x):tab==='params'?paramPanel(q,x):demoPanel())+'</div><div class="readerFoot"><small>'+(tab==='question'?'查看原题不影响成绩':x.out||run().ended?'教学示意 · 不执行 RAPID':'已按提示记录 · 完整答案另行查看')+'</small>'+lessonBtn('hide','返回作答','quiet')+'</div>'
+ $('.readerBody').scrollTop=viewer.scroll[tab]||0
+ if(tab==='params')highlightToken()
+ if(tab==='demo')alignLine()
+ if(tab==='question'&&q.figure)scaleQuestion(0)
+}
+function highlightToken(){
+ const part=viewer.part
+ if(!part)return
+ reader.querySelectorAll('[data-word]').forEach(b=>b.classList.toggle('isWord',b.dataset.word===part.word&&(!part.line||b.dataset.line==='0'||+b.dataset.line===part.line)))
+}
+function scaleQuestion(delta){
+ viewer.scale=Math.min(3,Math.max(1,delta===null?1:viewer.scale+delta))
+ const s=$('.questionPlot img')
+ if(!s)return
+ s.style.width=viewer.scale*100+'%'
+ reader.querySelector('[data-study="smaller"]').disabled=viewer.scale===1
+ reader.querySelector('[data-study="bigger"]').disabled=viewer.scale===3
+}
+async function copyReference(el){
+ const text=byId(current().id).answer
+ try{
+  await navigator.clipboard.writeText(text)
+ }catch{
+  const area=document.createElement('textarea')
+  ;(reader.open?reader:document.body).appendChild(area)
+  area.style.cssText='position:fixed;top:0;left:0;opacity:0'
+  area.value=text;area.select()
+  let ok=false
+  try{ok=document.execCommand('copy')}catch{}
+  area.remove()
+  if(!ok){el.textContent='请选中文字复制';return}
+ }
+ el.textContent='已复制'
+ setTimeout(()=>el.textContent='复制参考解',1500)
+}
+function stepTo(to,auto=false){
+ if(!viewer)return
+ const {q,x,tab}=viewer
+ const step=Math.max(0,Math.min(to,q.lesson.steps.length-1))
+ viewer.step=x.demoStep=step
+ if(!auto||step===q.lesson.steps.length-1)halt()
+ save()
+ const target=document.activeElement,loc=target?.dataset?.study,idx=target?.dataset?.index
+ const scroll=$('.readerBody').scrollTop
+ if(tab==='params'){
+  $('#explain').innerHTML=explain()
+  reader.querySelectorAll('.paramSource .logical').forEach((el,i)=>el.classList.toggle('lit',q.lesson.steps[step].lines.includes(i+1)))
+ }
+ else $('.readerBody').innerHTML=demoPanel()
+ $('.readerBody').scrollTop=scroll
+ if(loc)reader.querySelector('[data-study="'+loc+'"][data-index="'+idx+'"]')?.focus({preventScroll:true})
+ if(tab==='demo')alignLine()
+}
+function alignLine(){
+ const panel=reader.querySelector('.liveCode')
+ const lit=panel?.querySelector('.lit')
+ if(lit)panel.scrollTop=Math.max(0,lit.offsetTop-panel.offsetTop-32)
+}
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('[data-word],[data-study]')
+ if(!el)return
+ const {study:d,word,index:i,src,line,col}=el.dataset
+ if(word){
+  const part={word,line:+line,src,col:+col}
+  if(reader.open&&viewer.tab==='params'){
+   viewer.part=part;$('#explain').innerHTML=explain();highlightToken()
+  }else showGuide('params',part)
+  if(innerWidth<=760)$('#explain').scrollIntoView({block:'nearest'})
+  return
+ }
+ if(d==='copy')return copyReference(el)
+ if(d==='hide'){reader.close();return}
+ if(['demo','params','question'].includes(d)){
+   if(reader.open&&viewer.tab===d)reader.close()
+   else showGuide(d)
+   return
+ }
+ if(!viewer)return
+ if(d==='bigger'||d==='smaller'||d==='fit'){scaleQuestion(d==='fit'?null:d==='bigger'?.5:-.5);return}
+ if(d==='play'){
+  if(timer){halt();el.textContent='播放';return}
+  if(viewer.step===viewer.q.lesson.steps.length-1)stepTo(0)
+  timer=setInterval(()=>stepTo(viewer.step+1,true),2300)
+  reader.querySelector('[data-study=play]').textContent='暂停'
+  return
+ }
+ if(d==='slide'||d==='reset'||d==='next'||d==='prev')stepTo(d==='reset'?0:d==='next'?viewer.step+1:d==='prev'?viewer.step-1:+i)
+
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){halt();const b=reader.querySelector('[data-study=play]');if(b)b.textContent='播放'}})
+
+
+// 教学示意独立绘制，原图和题面只在试题及题目对照区显示。
+const diagramFrame=(body,alt)=>'<svg viewBox="0 0 480 258" role="img" aria-label="'+esc(alt)+'" fill="none" font-family="Microsoft YaHei, sans-serif" stroke-linecap="round">'+body+'</svg>'
+const labelAt=(x,y,label,fill='#264c46',size=17)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+fill+'">'+label+'</text>'
+const pointAt=(x,y,on)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(on?9:6)+'" fill="'+(on?'#bc5018':'#12685b')+'" stroke="white" stroke-width="2"/>'
+const edge=(d,i,s,dash=false)=>'<path d="'+d+'" stroke="'+(i===s?'#be531c':i<s?'#007261':'#94aaa3')+'" stroke-width="'+(i===s?6:3)+'"'+(dash?' stroke-dasharray="7 8"':'')+'/>'
+function graphic(kind,s){
+ if(kind==='square'){
+  const nodes=[[143,205],[319,205],[319,29],[143,29]]
+  let a='<rect x="143" y="29" width="176" height="176" fill="#e2f1e8"/>'
+  const paths=['M143 205H319','M319 205V29','M319 29H143','M143 29V205']
+  paths.forEach((path,i)=>{a+=edge(path,i,s,i>s)})
+  a+='<path d="M207 199l10 6-10 6M313 129l6-10 6 10M253 23l-10 6 10 6M137 111l6 10 6-10" stroke="#15564b" stroke-width="3"/>'
+  nodes.forEach(([x,y],i)=>{a+=pointAt(x,y,i===(s+1)%4)})
+  a+=labelAt(116,211,'P1')+labelAt(231,240,'100 mm')+labelAt(372,120,'100 mm')+labelAt(230,114,['+X','+Y','−X','−Y'][s],'#a34315',29)+labelAt(230,145,'第 '+(s+1)+' 条边')
+  return diagramFrame(a,'以 P1 为基准，示例先向正 X，四条边闭合')
+ }
+ if(kind==='route'){
+  let a=edge('M48 202L167 86 Q206 48 238 74',0,s)+edge('M238 74L321 175',1,s)+edge('M321 175 Q403 159 436 34',2,s,true)
+  a+='<path d="M156 97L205 48 249 88" stroke="#739389" stroke-width="1.8" stroke-dasharray="5 6"/><circle cx="205" cy="48" r="32" fill="#e9bc6529" stroke="#af7932" stroke-dasharray="4 4"/>'
+  ;[[48,202],[205,48],[321,175],[436,34]].forEach(([x,y],i)=>{a+=pointAt(x,y,i===s+1)})
+  a+=labelAt(54,234,'当前位置')+labelAt(159,33,'p1')+labelAt(318,205,'p2')+labelAt(402,29,'p3')+labelAt(282,41,'10 mm','#935123')
+  a+=labelAt(84,105,'200 mm/s')+labelAt(220,155,'100 mm/s')+labelAt(345,85,'500 mm/s')
+  return diagramFrame(a,'原图的教学重绘，第三段虚线只示意连接')
+ }
+ if(kind==='power'){
+  return '<div class="powerFlow"><b>课堂系统 · 层级关系</b>'+['线路总电源','系统电源','控制柜'].map((t,i)=>'<div class="'+(s===0||s===1||s===3?'energized':'')+'">'+clickable(t)+'</div>').join('')+'<span>'+['供电层级','开机 ↓','关机前','断电 ↑'][s]+'</span>'+clickable('系统关闭')+'</div>'
+ }
+ let a='<path d="M30 217H202M267 217H449" stroke="#79988f" stroke-width="4"/><path d="M114 113V54H361V91" stroke="#658b80" stroke-dasharray="5 6" stroke-width="2"/><path d="'+(s===0?'':'M106 98l8-12 8 12')+'M218 47l11 7-11 7M354 81l7 10 7-10" stroke="#11665a" stroke-width="3"/>'
+ if(s===0){
+  a+=labelAt(46,35,'PHome','#944519',15)+edge('M36 54H114V110',0,0)+pointAt(36,54,false)+pointAt(114,54,true)
+  a+='<path d="M69 47l10 7-10 7M106 99l8 11 8-11" stroke="#a44416" stroke-width="3"/>'
+  a+=labelAt(205,95,'P10 上方 50 mm','#9b4016',16)
+ }
+ a+='<rect x="62" y="196"  width="105" height="19" rx="5" fill="#b7d8c8"/><rect x="75" y="148" width="78" height="13" rx="5" fill="#386561"/><path d="M114 148v-32M89 183h50l-13-21h-24Z" stroke="#386561" stroke-width="4"/>'
+ a+=labelAt(127,35,'取料')+labelAt(350,35,'第 '+(s+1)+' 片')+labelAt(113,244,'P10')+labelAt(362,244,'P50')
+ for(let i=0;i<5;i++){
+  const y=196-i*22
+  a+='<rect x="307" y="'+y+'" width="108" height="19" rx="5" fill="'+(i===s?'#b94d18':i<s?'#147365':'none')+'" stroke="'+(i<=s?'none':'#b3c7bf')+'" stroke-dasharray="4 5"/>'
+  a+=labelAt(361,y+15,i+1,i<=s?'white':'#6f847c',15)
+ }
+ a+=labelAt(244,210-s*22,'+'+s*2+' mm','#ac4a1b',18)
+ return diagramFrame(a,'取料位 P10，五次放料以 P50 为基准。当前片为橙色')
+}
+function demoPanel(){
+ const {q,x,step:s}=viewer, {kind,steps}=q.lesson, f=steps[s]
+ const source=availableSource(q,x)
+ const cap={square:'教学示意 · 可先沿另一条正向边走',stack:s===0?'首次取料前先到过渡点 · 位置仅作示意':'分层示意 · 图中高度不按比例',route:'教学示意 · 虚线不代表实际关节轨迹',power:'纸面顺序练习 · 现场以设备规程为准'}[kind]
+ const title={square:'条边',stack:'轮',route:'段',power:'步'}[kind]
+ const jumps='<div class="jumpSteps">'+steps.map((g,i)=>lessonBtn('slide','第 '+(i+1)+(kind==='square'?' 边':' '+title),i===s?'now':'',i,'aria-pressed="'+(i===s)+'"')).join('')+'</div>'
+ const status='<div class="runhead"><b>第 '+(s+1)+' '+title+' <small>/ '+steps.length+'</small></b><span>'+esc(f.title)+'</span></div>'
+ let value=''
+ if(kind==='stack'){
+  value='<div class="equation">'+clickable('i')+' = '+(s+1)+'　已放 '+s+' 片<b>相对 P50　ΔZ = '+s+' × 2 = '+s*2+' mm</b><div>'+clickable('DO11')+' / '+clickable('DO12')+'<span class="signalState">吸附 1 / 0　释放 0 / 1</span></div></div>'
+ }
+ if(kind==='route')value='<div class="equation">目标 '+clickable('p'+(s+1))+'　速度 '+clickable(['v200','v100','v500'][s])+'<b>'+['转弯区示意 · 10 mm','到达第二个目标','回看末段的插补假设'][s]+'</b></div>'
+ if(kind==='square')value='<div class="equation">基准 '+clickable('P1')+'　使用 '+clickable('Offs')+'<b>本段方向　'+['+X','+Y','−X','−Y'][s]+'　·　100 mm</b></div>'
+ const code=source?'<div class="code liveCode">'+codeMarkup(source,false,f.lines)+'</div>':'<div class="stepList">'+steps.map((g,i)=>lessonBtn('slide','<span>0'+(i+1)+'</span>'+esc(g.title),s===i?'activeStep':'',i)).join('')+'</div>'
+ const note=source?(x.out?'参考解 · 点名称或数字查参数':'原题程序 · 点名称或数字查参数'):'推演步骤 · 点击切换'
+ const chips=kind==='stack'?['P10','P50','WaitTime','Reset','Set','FOR']:kind==='route'?['z10','fine','MoveL','MoveJ']:[]
+ return '<div class="walk"><div class="walkLeft">'+status+'<div class="graphic">'+graphic(kind,s)+'<div class="drawingCaption">'+cap+'</div></div>'+jumps+stepButtons()+value+'</div><div class="walkRight"><div class="overline">'+note+'</div>'+code+'<div class="reason" aria-live="polite"><b>'+esc(f.title)+'</b><p>'+esc(f.body)+'</p></div><div class="chips">'+chips.map(t=>clickable(t)).join('')+'</div></div></div>'
+}
+
+
+const $=s=>document.querySelector(s), root=$('#app'), box=$('#box')
+const db=JSON.parse($('#bank').textContent), Q=db.questions, index=new Map(Q.map(q=>[q.id,q]))
+const key='robot-study:02120307:original:1', blank=()=>({rec:{},stars:[],page:'home',run:null})
+const paths={
+ star:'M12 3l2.8 5.7L21 10l-4.5 4.4 1.1 6.4L12 18l-5.6 2.8 1.1-6.4L3 10l6.2-1.3Z',
+ errors:'M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 0v18m4-13 5 5m0-5-5 5',
+ stats:'M4 20V9m6 11V4m6 16v-7m5 7H2',
+ right:'M9 6l6 6-6 6',next:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',
+ close:'M6 6l12 12M18 6 6 18',zoom:'M16 16l5 5M6 10h8m-4-4v8m8-4a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+ grid:'M4 4h6v6H4Zm10 0h6v6h-6ZM4 14h6v6H4Zm10 0h6v6h-6Z',
+ filter:'M3 7h8m4 0h6M3 17h3m4 0h11M15 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-5 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ hint:'M9 21h6M9 17v-2a7 7 0 1 1 6 0v2Z',lock:'M6 10h12v10H6Zm2 0V7a4 4 0 0 1 8 0v3m-4 4v2',
+ a0:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6Zm-4 9 3 3 5-6',
+ a1:'M3 7l9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5m-9 5v10M8 5l9 5',
+ a2:'M9 15V3l-3 3m3-3 3 3M9 15h13l-3-3m3 3-3 3M9 15l-6 6m0-4v4h4M15 5a5 5 0 0 1 5 5',
+ a3:'M2 12h4l3-9 5 18 3-9h5M2 18h3m14-12h3',
+ a4:'M7 6l-5 6 5 6m10-12 5 6-5 6m-3-15-4 18',
+ a5:'M3 16q0-12 13-12M5 20q14 0 14-12M2 16h5v5H2Zm14-14h5v5h-5Z'}
+function icon(k,fill=false){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"'+(fill?' fill="currentColor"':'')+'/></svg>'}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const btn=(d,t,cl='',arg='',extra='')=>'<button data-do="'+d+'" data-val="'+esc(arg)+'" class="'+cl+'" '+extra+'>'+t+'</button>'
+const star=id=>btn('star',icon('star',state.stars.includes(id))+(state.stars.includes(id)?'已收藏':'收藏'),'star '+(state.stars.includes(id)?'starred':''),id,'aria-pressed="'+state.stars.includes(id)+'" aria-label="'+(state.stars.includes(id)?'取消收藏':'收藏此题')+'"')
+const openQ=q=>typeof q.answer==='string'||!!q.discuss
+const byId=id=>index.get(id)
+const meanings={good:'独立答对',bad:'答错',help:'提示后答对',peek:'已看答案',pending:'未自评',yes:'自评掌握',no:'自评未掌握'}
+let state=blank(), volatile=false, tick, action=null
+function storageWarning(){volatile=true;$('#warning').hidden=false}
+try{
+ const raw=localStorage.getItem(key)
+ if(raw){
+  const d=JSON.parse(raw)
+  if(!Array.isArray(d.stars)||!d.rec||!d.stars.every(byId)||!Object.keys(d.rec).every(byId)||d.run&&(!d.run.items.every(x=>byId(x.id))||!d.run.items[d.run.pos]))throw Error()
+  // 旧版主练习、单题缓存和暂存练习都可能保存着四空草稿。
+  for(const group of [d.run,d.returnRun,d.lastDirect,...Object.values(d.singles||{})]){
+   if(group?.name==='正方形路径 · 四空')group.name='正方形路径 · 五空'
+   for(const x of group?.items||[])if(x.id==='A-五-1'&&x.fields?.length===4){
+    x.fields.push('');x.legacyFour=true
+    if(x.ticks){x.oldTicks=x.ticks;delete x.ticks}
+   }
+  }
+  state=d
+ }
+}catch{storageWarning()}
+function save(){state.notebook??={};if(!volatile)try{localStorage.setItem(key,JSON.stringify(state))}catch{storageWarning()}}
+const run=()=>state.run, current=()=>run()?.items[run().pos], rec=q=>state.rec[q.id]
+const total=(a,fn)=>a.filter(fn).length
+const wrong=()=>Q.filter(q=>rec(q)?.retry), stars=()=>state.stars.map(byId)
+const complete=x=>x.out&&x.out!=='pending'
+const live=()=>run()&&!run().ended
+function announce(msg){const t=$('#toast');t.textContent=msg;t.className='show';clearTimeout(tick);tick=setTimeout(()=>t.className='',2350)}
+function shuffle(a){
+ const x=[...a]
+ for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}
+ return x
+}
+function toolbar(){
+ $('#toolbar').innerHTML=[['errors','错题',wrong().length],['star','收藏',state.stars.length],['stats','记录',0]].map(([k,label,n])=>btn('go',icon(k)+label+(n?'<span class="badge">'+n+'</span>':''),state.page===k?'current':'',k)).join('')
+}
+function show(page,html,top=true){
+ if(reader.open)reader.close()
+ if($('#cinema').open)$('#cinema').close()
+ if(location.hash&&page!=='quiz')forgetHash()
+ state.page=page;save();toolbar();root.innerHTML=html
+ if(top){window.scrollTo(0,0);root.focus({preventScroll:true})}
+}
+function modal(title,html,cls=''){
+ box.className=cls
+ box.innerHTML='<div class="line"><h2 id="modalTitle">'+title+'</h2>'+btn('close',icon('close'),'','','aria-label="关闭窗口"')+'</div>'+html
+ if(!box.open)box.showModal()
+}
+function confirmDo(title,msg,label,fn,danger=false){
+ action=fn
+ modal(title,'<p>'+esc(msg)+'</p><div class="actions">'+btn('close','取消','secondary')+btn('confirm',label,danger?'danger':'primary')+'</div>')
+}
+const tips=['示教器识图、手动模式与防护','自由度、工作空间与 RobotStudio','工件坐标、TCP 与 Offs 偏移','数字 I/O、现场总线与握手','程序结构、循环与运动指令','点位控制、轨迹与码垛']
+const mod=i=>Q.filter(q=>q.module===db.modules[i])
+function home(){
+ if(run()?.direct&&state.returnRun){
+   state.lastDirect=state.run
+   state.run=state.returnRun
+   delete state.returnRun
+ }
+ const resumed=live(),finished=run()?.ended
+ const lead=resumed?btn('go','继续练习'+icon('next'),'primary','quiz'):btn('short','开始短练 · 8 题'+icon('next'),'primary')
+ const note=resumed?'<div class="resume">'+esc(run().name)+'　已完成 '+total(run().items,complete)+' / '+run().items.length+' 题</div>':''
+ show('home','<section class="feature"><div class="info"><div class="eyebrow">工业机器人课程　/　A · B 原卷</div><h1>工业机器人<span>操作与编程</span></h1>'+
+ '<div class="progressText"><span>已练 <b>'+total(Q,rec)+'</b> / '+Q.length+' 题</span><i class="dot"></i><span>独立答对 <b>'+total(Q,q=>rec(q)?.solo)+'</b> 题</span></div>'+
+ '<div class="actions">'+lead+btn('paper','A 原卷 · 35 题','secondary','A')+btn('paper','B 原卷 · 36 题','secondary','B')+'</div>'+note+'</div><div class="art">'+$('#arm').innerHTML+'</div></section>'+
+ homeCatalog()+'<div class="foot"><span class="flex">'+icon('lock')+(volatile?'仅本次打开有效':'进度仅存于本机浏览器')+' · v'+esc(db.version)+'</span>'+
+ (finished?btn('go','上次回顾','link','review'):resumed?btn('short','另开 8 题短练','link'):'')+btn('about','练习说明')+'</div>')
+}
+function chooser(m=''){
+ const field=(id,label,options)=>'<label>'+label+'<select id="'+id+'">'+options.map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('')+'</select></label>'
+ modal(m===''?'按题型练习':esc(db.modules[+m]),(m===''?'':'<p>'+tips[+m]+'</p>')+
+ field('kind','题型',[['','全部题型'],...[...new Set((m===''?Q:mod(+m)).map(q=>q.type))].map(t=>[t,t])])+
+ field('amount','每组题量',[['5','5 题'],['10','10 题'],['20','20 题'],['all','全部匹配题目']])+
+ '<p id="available" class="small" aria-live="polite"></p><div class="actions">'+btn('begin','开始练习'+icon('next'),'primary',m)+'</div>')
+ const adjust=()=>{
+  const n=pool(m).length,want=+$('#amount').value
+  $('#available').textContent='共 '+n+' 题，'+(want>n?'不足 '+want+' 题，本次练全部 '+n+' 题。':'优先选未练题，本组不重复。')
+ }
+ $('#kind').onchange=$('#amount').onchange=adjust;adjust()
+}
+function pool(m){return (m===''?Q:mod(+m)).filter(q=>!$('#kind').value||q.type===$('#kind').value)}
+function createItem(q){return {id:q.id,order:q.options?.map((_,i)=>i)||[],fields:Array(q.fields||0).fill(''),sel:[],draft:'',hint:false,out:''}}
+function launch(name,qs,limit=qs.length,ordered=false){
+ if(!qs.length)return announce('当前没有符合条件的题目')
+ const list=(ordered?qs:shuffle(qs).sort((a,b)=>!!rec(a)-!!rec(b))).slice(0,limit)
+ const start=()=>{
+  forgetHash()
+  delete state.returnRun;delete state.lastDirect
+  state.run={name,items:list.map(createItem),pos:0,ended:false}
+  quiz()
+  if(qs.length<limit)announce('可练 '+qs.length+' 题，已全部加入')
+ }
+ if(live()||run()?.items.some(x=>x.out==='pending'))confirmDo('开始新练习？','将替换本组作答。当前草稿和未自评的原作答将无法找回。已提交的成绩和收藏会保留，未自评的题仍可从记录页重练。','开始新练习',start)
+ else start()
+}
+function mix(){
+ const sample=qs=>shuffle(qs).sort((a,b)=>!!rec(a)-!!rec(b))
+ const first=db.modules.flatMap((m,i)=>sample(mod(i)).slice(0,3))
+ const extra=sample(Q.filter(q=>!first.includes(q))).slice(0,2)
+ launch('综合练习',shuffle(first.concat(extra)),20,true)
+}
+function record(x){
+ const stamp=Date.now();recordEvent(x,stamp)
+ const v=state.rec[x.id]||{}
+ state.rec[x.id]={last:x.out,solo:!!v.solo||x.out==='good',retry:['bad','no','peek'].includes(x.out)||!!v.retry&&!['good','yes'].includes(x.out),t:stamp}
+ save()
+}
+const norm=s=>s.normalize('NFKC').toLowerCase().trim().replace(/[−–]/g,'-').replace(/[\s。]+$/g,'').replace(/\s+/g,'')
+// 只接受明确限定为默认工具 tool0 的法兰中心表述。
+function defaultToolLocation(a){
+ const condition='(?:仅限于?|限于|仅在|仅|在|当)?(?:使用|选用|采用|用)?(?:默认(?:的)?(?:工具)?|缺省工具)?(?:tool0(?:\\(默认(?:工具)?\\))?|\\(tool0\\))(?:的?情况下|情境下|条件下|时|下)?'
+ const location='(?:tcp)?(?:位于|在|为|是|指的是|指|即|=)?(?:机器人)?(?:安装)?法兰(?:盘)?(?:的)?中心(?:点)?'
+ const prefix='(?:工具中心点[,，。]?)?'
+ return new RegExp('^'+prefix+'(?:'+condition+'[:，,的]?'+location+'|'+location+'\\('+condition+'\\)|\\('+condition+'[:，,]?'+location+'\\))$').test(a)
+}
+function matches(q,slot,val){
+ if(/\d\s+\d/.test(val.normalize('NFKC')))return false
+ const a=norm(val)
+ if(q.id==='B-三-3'&&slot===1&&a.includes('法兰'))return defaultToolLocation(a)
+ if(q.id==='A-三-2'&&slot===1){
+  const m=a.match(/^(?:(?:tcp|机器人的?)?(?:移动|运动|平移|运行|编程|移动线)?(?:速度|速率|线速度)(?:为|是|等于|=|:)?|v100表示)?\+?(\d+(?:\.\d+)?|\.\d+)(mm\/s|毫米\/秒|毫米每秒|mm每秒|m\/s|m\/min)$/)
+  if(m)return +m[1]===({'m/s':.1,'m/min':6}[m[2]]??100)
+ }
+ if(q.id==='B-三-5'){
+  const dir=slot?'z':'x',n=slot?100:50
+  const m=a.match(/^(?:沿|工件坐标系)?\+?([xyz])轴?(?:正?方向|正向|向)?的?(?:偏移值|偏移量|偏移距离|偏移|平移量|平移|位移量|位移|移动)?(?:为|是|=)?(?:\+?(\d+(?:\.\d+)?)(?:mm|毫米)?)?$/)
+  if(m)return m[1]===dir&&(!m[2]||+m[2]===n)
+ }
+ return q.answer[slot].some(z=>a===norm(z))
+}
+function blanks(q,x){
+ const direct=x.fields.map((v,i)=>matches(q,i,v))
+ if(!q.swap)return direct
+ const rev=x.fields.map((v,i)=>matches(q,1-i,v))
+ return rev.filter(Boolean).length>direct.filter(Boolean).length?rev:direct
+}
+function grade(q,x){
+ if(openQ(q))return 'pending'
+ const ok=q.options?x.sel.length===1&&q.answer.includes(x.sel[0]):blanks(q,x).every(Boolean)
+ return ok?(x.hint?'help':'good'):'bad'
+}
+function points(q,x){
+ if(openQ(q)||!['good','help','bad'].includes(x.out))return 0
+ return q.fields?q.perBlank*blanks(q,x).filter(Boolean).length:x.out==='bad'?0:q.points
+}
+const solution=q=>q.options?q.answer.map(i=>String.fromCharCode(65+i)+'　'+q.options[i]).join(' / '):q.type==='填空'?q.answer.map((a,i)=>(i+1)+'．'+a[0]).join('\n'):q.answer
+function submit(peek){
+ const x=current(),q=byId(x.id)
+ if(x.out||run().ended)return
+ if(!peek&&q.fields){
+   const i=x.fields.findIndex(v=>!v.trim())
+   if(i>=0){announce('请填写第 '+(i+1)+' 空');document.querySelector('[data-field="'+i+'"]').focus();return}
+ }
+ if(!peek&&!q.fields&&!(q.options?x.sel.length:x.draft.trim())){
+  announce(q.options?'请先选择答案':'请先填写答案或思路');$('.reply :is(input,textarea)')?.focus();return
+ }
+ x.out=peek?'peek':grade(q,x);record(x);quiz(false)
+ const feedback=$('.result')
+ feedback.focus({preventScroll:true})
+ feedback.scrollIntoView({block:feedback.offsetHeight>innerHeight*0.65?'start':'nearest'})
+}
+function choose(i){
+ const x=current(),q=byId(x.id)
+ if(x.out||run().ended)return
+ x.sel=[i]
+ save()
+ for(const b of document.querySelectorAll('.choice')){
+  const on=x.sel.includes(+b.dataset.val);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)
+ }
+}
+function snippet(s){return '<div class="code" aria-label="RAPID 程序">'+codeMarkup(s)+'</div>'}
+function choices(q,x){
+ return '<div class="answers">'+x.order.map((k,i)=>{
+  const checked=x.sel.includes(k), good=q.answer.includes(k),mark=!!x.out,locked=mark||run().ended
+  const flag=mark?(q.discuss?(good?'原答':checked?'已选':''):good?(checked?'正确':'答案'):checked?'误选':''):''
+  return btn('pick','<span>'+String.fromCharCode(65+i)+'</span><span>'+esc(q.options[k]).replace(/,/g,',<wbr>')+'</span>'+(flag?'<span class="flag">'+flag+'</span>':''),'choice'+(checked?' on':'')+(mark&&!q.discuss?(good?' right':checked?' wrong':''):''),k,'aria-pressed="'+checked+'"'+(locked?' disabled':''))
+ }).join('')+'</div>'+(q.discuss&&!x.out?'<p class="small">此题需说明前提。先选择，再对照解析自评。</p>':'')
+}
+function writing(q,x){
+ const locked=x.out||run().ended
+ if(q.fields){
+  const code=q.type==='程序填空',checked=!code&&['good','help','bad'].includes(x.out)?blanks(q,x):[]
+  const help=code?'五空共 10 分，每空 2 分，每空一条语句。题纸已印分号，提交后自评。'+(x.legacyFour?(x.out?' 已保留旧版四空记录，第五空可重练补写。':' 前四空已保留，请补写第五空。'):''):(q.swap?'两空可调换顺序。':'按题面顺序填写。')+(q.id==='A-三-2'?'速度请带单位。':'')+'每空 '+q.perBlank+' 分。'
+  return '<div class="reply parts"><p class="small">'+help+'</p>'+x.fields.map((a,i)=>{
+   const tag='<span class="fieldName">第 '+(i+1)+' 空</span>'
+   if(locked)return '<div class="fieldReply">'+tag+'<span>'+esc(a||'未填')+'</span>'+(checked.length?'<b class="'+(checked[i]?'good':'bad')+'">'+(checked[i]?'正确':'待核对')+'</b>':'')+'</div>'
+   const attr=' data-field="'+i+'" spellcheck="false" autocomplete="off" maxlength="500"'
+   return '<label>'+tag+(code?'<textarea rows="2"'+attr+'>'+esc(a)+'</textarea>':'<input'+attr+' value="'+esc(a)+'">')+'</label>'
+  }).join('')+'</div>'
+ }
+ if(locked)return '<small>我的思路</small><div class="written">'+esc(x.draft||'未填写')+'</div>'
+ return '<div class="reply"><label>写下思路或程序，提交后对照参考解自评<textarea id="draft" maxlength="12000" spellcheck="false" placeholder="可分行写步骤或 RAPID 片段">'+esc(x.draft)+'</textarea></label></div>'
+}
+function criteria(q,x){
+ if(!q.checks)return ''
+ const locked=x.out!=='pending'
+ return '<fieldset class="criteria"><legend>逐项自查</legend>'+q.checks.map((text,i)=>
+   '<label><input type="checkbox" data-check="'+i+'"'+(x.ticks?.[i]?' checked':'')+(locked?' disabled':'')+'><span>'+esc(text)+'</span></label>'
+ ).join('')+'</fieldset>'
+}
+function result(q,x){
+ if(!x.out)return ''
+ const known=x.out==='good'||x.out==='help',bad=x.out==='bad'||x.out==='no'
+ const prior=q.id==='B-三-3'&&['good','bad','help'].includes(x.out)&&grade(q,x)!==x.out
+ const labels=(prior?'历史记录 · ':'')+meanings[x.out]+(x.hint&&!['help','good'].includes(x.out)?' · 用过提示':'')
+ const cause=q.mistake
+ const mark=typeof q.answer==='string'?'<div class="line solutionHead"><strong>参考解</strong>'+(q.video?btn('film','▶ 视频联动','filmSmall'):'')+(q.lesson?copyButton():'')+'</div><div class="reference">'+(q.lesson&&q.lesson.kind!=='power'?codeMarkup(q.answer,true):esc(q.answer).split('\n').map(l=>'<span>'+l+'</span>').join('\n'))+'</div>':'<p class="key"><strong>'+(q.discuss?'原卷参考':'参考答案')+'</strong>'+esc(solution(q)).replace(/\n/g,'<br>')+'</p>'
+ const filled=!openQ(q)&&x.out!=='peek'?'<small>'+(prior?'按修订后规则核对　':'')+'得分 '+points(q,x)+' / '+q.points+'</small>':''
+ const gradeTools=x.out==='pending'?'<p>'+(q.checks?'可勾选已做到的项目，再自行判断掌握情况。':'对照参考解，判断关键步骤是否齐全。')+'</p><div class="actions">'+btn('self','还需复练','secondary','no')+btn('self','已掌握','primary','yes')+'</div>':''
+ return '<section tabindex="-1" class="result '+(bad?'wrong':known?'':'neutral')+'"><div class="outhead"><h3>'+labels+'</h3><small>'+esc(q.topic)+' · '+q.id+'</small></div>'+mark+filled+'<p><strong>关键一步</strong>'+esc(q.explanation)+'</p><p><strong>易错点</strong>'+esc(cause)+'</p>'+criteria(q,x)+gradeTools+(state.rec[q.id]?.retry?'<p class="small">已在待巩固中，独立答对或自评掌握后转入历史。</p>':'')+'</section>'
+}
+function squares(){
+ const r=run(), n=total(r.items,complete)
+ return '<div class="line"><strong>答题卡</strong><small>完成 '+n+' / '+r.items.length+'</small></div><div class="meter"><span style="width:'+100*n/r.items.length+'%"></span></div><div class="squares">'+r.items.map((x,i)=>btn('jump',i+1,x.out+(i===r.pos?' here':''),i,'aria-label="第 '+(i+1)+' 题，'+(meanings[x.out]||'未提交')+'"'+(r.pos===i?' aria-current="step"':''))).join('')+'</div><div class="legend">'+[['good','独立答对'],['bad','待复练'],['help','提示 / 查看 / 未评'],['yes','自评掌握']].map(([k,t])=>'<span><i class="'+k+'"></i>'+t+'</span>').join('')+'</div>'+
+ btn(r.ended?'go':'end',r.ended?'返回回顾':'结束并回顾','secondary','review')
+}
+function jump(i){if(location.hash&&run().pos!==i)forgetHash();run().pos=i;quiz()}
+function nextPos(){
+ const r=run(), n=r.items.length
+ for(let k=1;k<n;k++){
+  const i=(r.pos+k)%n
+  if(!complete(r.items[i]))return i
+ }
+ return -1
+}
+function control(q,x){
+ const r=run(),prev=r.pos>0?btn('jump','上一题','',r.pos-1):''
+ if(r.ended)return '<div class="control">'+prev+btn('retry','重练此题','link')+(r.pos+1<r.items.length?btn('jump','下一题'+icon('next'),'primary',r.pos+1):btn('go','返回回顾','primary','review'))+'</div>'
+ let html=prev
+ if(!x.out){
+  html+=btn('hint',icon('hint')+(x.hint?(x.hideHint?'展开提示':'收起提示'):'提示'))+btn('see','看答案')+btn('submit',openQ(q)&&!q.discuss&&!q.fields?'提交思路':'提交答案','primary')
+ }else if(x.out!=='pending'){
+  const n=nextPos()
+  html+=n<0?btn('end','结束并回顾','primary'):btn('jump','下一题'+icon('next'),'primary',n)
+ }else html+='<small>请先完成自评</small>'
+ return '<div class="control">'+html+'</div>'
+}
+function quiz(top=true){
+ if(!run())return home()
+ const r=run(),x=current(),q=byId(x.id)
+ const figure=q.figure?diagram(q.figure):''
+ const [title,...conditions]=q.prompt.split('\n')
+ show('quiz','<div class="strip">'+btn(r.ended?'go':'home',icon('back')+(r.ended?'本组回顾':'首页'),'back','review')+
+ '<span class="muted">'+esc(r.name)+'</span><div class="line"><span class="mono">'+(r.pos+1)+' / '+r.items.length+'</span>'+btn('jumpbox',icon('grid')+'答题卡','tiny')+(r.ended?'':btn('end','结束','tiny'))+'</div></div>'+
+ '<div class="layout"><article class="paper"><div class="line"><div class="tags"><span class="tag">'+q.type+'</span><span class="mono">'+q.id+'</span><span>'+q.points+' 分</span><span class="qname">'+esc(q.module)+'</span></div>'+star(q.id)+'</div>'+
+ studyBar(q,x)+'<div class="sourceLine">'+esc(db.sections[q.paper]['一二三四五六'.indexOf(q.section)])+'　·　第 '+q.page+' 页</div><h1>'+esc(title)+'</h1>'+(conditions.length?'<ul class="givens">'+conditions.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':'')+(q.figure?btn('zoom',figure+'<span class="zoomNote">'+icon('zoom')+'放大原图</span>','plot','','aria-label="放大题图，'+esc(figures[q.figure].alt)+'"'):'')+(q.code?snippet(q.code):'')+
+ (q.options?choices(q,x):writing(q,x))+
+ (x.hint&&!x.out?'<div class="prompt"'+(x.hideHint?' hidden':'')+'><strong>提示</strong>'+esc(q.hint)+'</div>':'')+result(q,x)+control(q,x)+'</article>'+
+ '<aside class="rail"><div class="sheet">'+squares()+'</div>'+pinnedQuestion(q)+'<p class="muted">仅供课堂学习。程序片段假定点位、工具和信号已定义，不可直接用于实机。</p></aside></div>'+
+ '<p class="tinyNote muted">仅供课堂学习。程序片段假定点位、工具和信号已定义，不可直接用于实机。</p>',top)
+ if(x.hideHint&&!x.out){const b=$('[data-do=hint]');if(b)b.innerHTML=icon('hint')+'展开提示'}
+}
+function end(){
+ let r=run()
+ if(r.ended)return review()
+ const missing=total(r.items,x=>!complete(x))
+ const finish=()=>{r.ended=true;review()}
+ if(missing)confirmDo('结束这组练习？','还有 '+missing+' 题未提交或未自评。结束后可在本组回顾中补评，未提交的题可另开一组重练。','结束并回顾',finish)
+ else finish()
+}
+const fact=(label,n)=>'<div><b>'+n+'</b><small>'+label+'</small></div>'
+function row(q,d,v,out='',fav=false){
+ return '<div class="entry">'+btn(d,'<span class="label '+out+'">'+(meanings[out]||q.type)+'</span><span>'+esc(q.prompt.split('\n')[0])+'<small>'+q.id+'　'+esc(q.module)+' · '+q.type+'</small></span>'+icon('right'),'row',v)+(fav?star(q.id):'')+'</div>'
+}
+function review(){
+ if(!run()?.ended)return home()
+ const r=run(),a=r.items,n=t=>total(a,x=>x.out===t)
+ const retry=a.filter(x=>!['good','yes'].includes(x.out))
+ const objective=a.filter(x=>!openQ(byId(x.id)))
+ const earned=objective.reduce((sum,x)=>sum+points(byId(x.id),x),0),cap=objective.reduce((sum,x)=>sum+byId(x.id).points,0)
+ const original=a.reduce((sum,x)=>sum+byId(x.id).points,0)
+ const answered=n('good')+n('help')+n('bad')
+ show('review','<section class="review"><div class="titleRow"><h1>本组回顾</h1><div class="actions">'+btn('home','返回首页','secondary')+(retry.length?btn('retrylist','巩固 '+retry.length+' 题','primary'):btn('short','再练 8 题','primary'))+'</div></div>'+
+ '<p>'+esc(r.name)+'　完成 '+total(a,complete)+' / '+a.length+' 题</p><div class="facts">'+Object.entries(meanings).map(([k,v])=>fact(v,n(k))).join('')+fact('未提交',n(''))+'</div><div class="summaryNote"><p>本组原分值 '+original+' 分　自动判分 '+earned+' / '+cap+' 分　另有自评 '+(original-cap)+' 分</p><p>已作答客观题正确率　'+(answered?Math.round(100*(n('good')+n('help'))/answered)+'%（'+(n('good')+n('help'))+' / '+answered+'）':'暂无')+'</p><p class="small">自动得分按原分值累计，未作答不加分。多空题可得部分分，全对才计为答对。正确率含提示后答对。自评、看答案和未提交不参与计算。巩固题包括未独立答对的客观题和未自评掌握的开放题。</p></div>'+
+ '<div class="list">'+a.map((x,i)=>row(byId(x.id),'jump',i,x.out)).join('')+'</div></section>')
+}
+function library(page){
+ if(page==='errors')return notebook()
+ const e=page==='errors',arr=e?wrong():stars(),name=e?'错题本':'我的收藏'
+ show(page,'<section class="review"><div class="titleRow"><h1>'+name+' · '+arr.length+'</h1><div class="actions">'+btn('home','返回首页','secondary')+(arr.length?btn('repeat',e?'重练错题':'练习收藏','primary',page):'')+'</div></div>'+
+ (arr.length?'<p class="muted">'+(e?'答错、查看答案或自评未掌握的题会进入这里。独立答对或自评掌握后移出。':'点选题目可单独练习。点亮的星号可取消收藏。')+'</p><div class="list">'+arr.map(q=>row(q,'one',q.id,rec(q)?.last,true)).join('')+'</div>':
+ '<div class="empty">'+icon(e?'errors':'star')+'<h2>'+(e?'还没有需要复练的题':'还没有收藏题目')+'</h2><p class="muted">'+(e?'答错、查看答案或自评未掌握后，题目会留在这里。':'在题目右上角点星号，方便以后再练。')+'</p>'+btn(live()?'go':'short',live()?'继续练习':'开始短练','primary','quiz')+'</div>')+'</section>')
+}
+function stats(){
+ const a=Q.filter(rec)
+ const pending=a.filter(q=>rec(q).last==='pending')
+ const pendingRows=pending.length?'<div class="pendingList"><h3>未自评 · '+pending.length+'</h3><p class="small">点题目可补评本组作答，或重新练习较早的题。</p>'+pending.map(q=>{
+   const i=run()?.items.findIndex(x=>x.id===q.id&&x.out==='pending')??-1
+   if(i>=0)return row(q,'jump',i,'pending')
+   const saved=[state.lastDirect,state.singles?.[q.id]].some(r=>r?.items[0].id===q.id&&r.items[0].out==='pending')
+   return row(q,saved?'direct':'one',q.id,'pending')
+ }).join('')+'</div>':''
+ show('stats','<section class="review"><div class="titleRow"><h1>学习记录</h1><div class="actions">'+btn('home','返回首页','secondary')+(run()?btn('go',live()?'继续练习':'上次回顾','primary',live()?'quiz':'review'):'')+'</div></div><div class="facts">'+fact('累计练过',a.length)+fact('曾独立答对',total(a,q=>rec(q).solo))+fact('错题本',wrong().length)+fact('已收藏',state.stars.length)+'</div>'+
+ '<h2>每题最近一次结果</h2><div class="facts">'+Object.entries(meanings).map(([k,v])=>fact(v,total(a,q=>rec(q).last===k))).join('')+'</div><p class="small">累计数量按题目去重。开放题自评不会计入独立答对。进度、收藏和当前草稿仅保存在本机浏览器。</p>'+pendingRows+
+ '<div class="list">'+db.modules.map((m,i)=>btn('module','<span>'+esc(m)+'</span><span class="num">'+total(mod(i),rec)+' / '+mod(i).length+'</span>'+icon('right'),'row',i)).join('')+'</div><div class="foot">'+btn('about','练习说明')+btn('clear','清空学习记录')+'</div></section>')
+}
+function render(){
+ const page=state.page
+ if(page==='errors'||page==='star')library(page)
+ else ({stats,quiz,review,home}[page]||home)()
+}
+function toggle(id){
+ const has=state.stars.includes(id)
+ if(has)state.stars=state.stars.filter(k=>k!==id)
+ else state.stars.unshift(id)
+ save();toolbar()
+ if(state.page==='quiz'){$('.paper .star').outerHTML=star(id);$('.paper .star').focus({preventScroll:true})}
+ else{const y=scrollY;render();window.scrollTo(0,y)}
+ announce(has?'已取消收藏':'已收藏')
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-do]')
+ if(!el)return
+ const d=el.dataset.do,v=el.dataset.val
+ if(d==='close'){box.close();return}
+ if(directoryAction(d,v))return
+ if(d==='confirm'){const f=action;box.close();action=null;f?.();return}
+ if(d==='begin'){
+  const qs=pool(v),t=$('#kind').value,n=Number($('#amount').value)||qs.length
+  box.close();launch([v===''?'':db.modules[+v],t].filter(Boolean).join(' · ')||'全部题型',qs,n);return
+ }
+ if(box.open)box.close()
+ const x=current()
+ switch(d){
+  case 'films':filmList();break
+  case 'film':openMovie(v||current().id,!!v);break
+  case 'home':home();break
+  case 'go':if(v==='errors')archive=false;state.page=v;render();break
+  case 'star':toggle(v);break
+  case 'short':launch('随机短练',Q,8);break
+  case 'mixed':mix();break
+  case 'module':chooser(v);break
+  case 'custom':chooser();break
+  case 'repeat':launch(v==='errors'?'错题复练':'收藏练习',v==='errors'?historyItems(archive):stars());break
+  case 'one':launch('单题练习',[byId(v)]);break
+  case 'retry':launch('重练此题',[byId(x.id)]);break
+  case 'retrylist':launch('本组巩固',run().items.filter(item=>!['good','yes'].includes(item.out)).map(item=>byId(item.id)));break
+  case 'pick':choose(+v);break
+  case 'hint':x.hideHint=x.hint&&!x.hideHint;x.hint=true;quiz(false);$('[data-do=hint]').focus({preventScroll:true});break
+  case 'see':confirmDo('查看参考答案？','本题将记为已看答案，并加入错题本。','查看答案',()=>submit(true));break
+  case 'submit':submit(false);break
+  case 'self':if(x.out==='pending'){x.out=v;record(x);if(run().ended)review();else{quiz(false);$('.control .primary').focus()}}break
+  case 'jump':jump(+v);break
+  case 'jumpbox':modal('题目导航','<div class="sheet">'+squares()+'</div>');break
+  case 'zoom':showGuide('question');break
+  case 'end':end();break
+  case 'clear':confirmDo('清空学习记录？','将清空当前版本的全部进度、草稿、待巩固与已掌握历史及收藏。无法撤销，请先在错题本备份。','确认清空',()=>{state=blank();archive=false;home();announce('已清空本机学习记录')},true);break
+  case 'about':modal('练习说明','<p>A 卷 35 题，B 卷 36 题。按卷面题号计数，两卷重复题分别保留。题型目录可单练，整卷按原顺序、原选项和原分值练习。</p><p>填空按空计分。需要说明前提的题、程序填空和开放题对照参考解自评。五道大题可点视频精讲。点行号可定位，点参数可查含义。原题与图可随时查看，提交前使用演示、参数或提示会留标记。未自评题可从记录页找到。</p><p>程序供课堂阅读，不连接设备。错题可在本机备份和导入。原题版与旧练习各自保存，不能互相导入。共用电脑和浏览器可能共用记录，更换浏览器或清理缓存前，请先备份错题本。</p>');break
+ }
+})
+document.addEventListener('change',e=>{
+ if(!e.target.matches('.criteria [data-check]'))return
+ const x=current()
+ if(!x||x.out!=='pending')return
+ x.ticks=x.ticks||{}
+ x.ticks[e.target.dataset.check]=e.target.checked
+ save()
+})
+document.addEventListener('input',e=>{if(e.target.id==='draft'){current().draft=e.target.value;save()}else if(e.target.matches('[data-field]')){current().fields[+e.target.dataset.field]=e.target.value;save()}})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('input[data-field]')&&!e.isComposing&&!box.open&&!reader.open){e.preventDefault();const next=document.querySelector('[data-field="'+(+e.target.dataset.field+1)+'"]');if(next)next.focus();else submit(false)}
+})
+initializeNotebook()
+if(!fromHash())render()
+window.addEventListener('hashchange',()=>{if(!fromHash())home()})
+
+// Frame numbers are the only time base. Fetch only the selected clip.
+const cinema=$('#cinema')
+let movie=null
+function filmList(){
+ const list=['A-六-1','A-五-1','B-五-1','A-四-1','B-五-2'].map(id=>{
+  const v=byId(id).video
+  return btn('film','<span class="tag">'+id+'</span><strong>'+esc(v.title)+'</strong><span class="duration">'+filmClock(v.cues.at(-1).end/30)+'</span>'+icon('right'),'filmEntry',id)
+ }).join('')
+ modal('大题视频精讲','<p class="small">课堂直放 · 显示完整讲解。正在作答的同题会记作使用提示。</p>'+list,'movieList')
+}
+const filmClock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
+function filmNotice(m,text=''){
+ if(movie!==m||!cinema.open)return
+ const n=cinema.querySelector('.filmNotice')
+ n.hidden=!text
+ n.textContent=text
+}
+function filmBuffer(m){
+ if(movie!==m||m.problem)return
+ const v=m.el
+ const busy=m.pending!==null||v.seeking||v.readyState<1||(!v.paused&&v.readyState<3)
+ filmNotice(m,busy?'视频加载中…':'')
+}
+function filmProblem(m,text){
+ if(movie!==m)return
+ m.problem=true
+ filmNotice(m,text)
+ cinema.querySelector('[data-film=play]').textContent='播放'
+}
+function filmHint(x){
+ if(!x||x.out||x.hint)return
+ x.hint=x.hideHint=true
+ const b=$('[data-do=hint]')
+ if(b)b.innerHTML=icon('hint')+'展开提示'
+}
+function openMovie(id,lecture=false){
+ const q=byId(id),track=q?.video
+ if(!track)return
+ const x=lecture?null:current()
+ if(lecture){
+  for(const g of [run(),state.lastDirect,state.returnRun,...Object.values(state.singles||{})])if(g&&!g.ended)filmHint(g.items.find(a=>a.id===id))
+ }else if(!run().ended)filmHint(x)
+ save()
+ const coding=['stack','square','route'].includes(track.kind),full=lecture||!!x.out
+ const cb=(op,label,extra='')=>'<button data-film="'+op+'" '+extra+'>'+label+'</button>'
+ cinema.innerHTML='<section class="studio '+track.kind+'"><div class="filmHead"><span class="tag">'+id+'</span><h2 id="movieTitle">'+esc(track.title)+'</h2><span class="modeLabel">'+(lecture?'课堂直放':x.out?'参考解':'已使用提示')+'</span>'+cb('close',icon('close'),'aria-label="关闭视频"')+'</div>'+
+ '<div class="projection"><div class="screenBox"><div class="filmFrame"><video muted playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="false" preload="metadata" poster="'+esc(track.file.replace(/\.mp4$/,'.jpg'))+'" aria-label="'+esc(q.title)+'"></video><div class="safeBar"></div><div class="filmNotice" role="status">视频加载中…</div></div>'+
+ '<div class="player"><input class="scrub" type="range" value="0" step="0.001" min="0" max="'+track.cues.at(-1).end/track.fps+'" aria-label="视频进度">'+
+ '<div class="transport">'+cb('play','播放')+cb('reset','重播')+'<output class="clock"></output><label class="single"><input type="checkbox">单步暂停</label><select aria-label="播放倍速" class="rate">'+['0.5','0.75','1.0','1.5'].map(t=>'<option '+(t==='1.0'?'selected':'')+' value="'+t+'">'+t+'×</option>').join('')+'</select>'+cb('full','全屏')+'</div></div>'+
+ '<div class="filmStatus" aria-live="polite"></div><div class="filmJump"></div></div>'+
+ '<div class="trackBox"><div class="trackHead"><strong>'+(coding?'RAPID':'步骤')+'</strong><span>'+(coding?'点行定位 · 点词释义':'点选定位')+'</span>'+(coding?cb('copy','复制'):'')+'</div><div class="cueList"></div><div class="cueSummary" hidden></div><div class="termNote" hidden></div><div class="revealBox">'+cb('reveal','')+'</div></div></div>'+
+ '<div class="filmFoot"><span>教学示意 · 不可直接用于实机</span><span>按教学节奏播放，运动时长为示意</span></div></section>'
+ cinema.showModal()
+ const el=cinema.querySelector('video')
+ movie={el,q,x,track,full,coding,idx:-1,frame:0,hold:false,part:null,raf:0,
+  pending:x?.filmFrame||null,problem:false,attempt:0}
+ const m=movie
+ el.muted=true
+ // Keep only the last requested frame while metadata is in flight.
+ for(const e of ['loadedmetadata','loadeddata','canplay','playing','seeked','seeking','pause','ended']){
+  el.addEventListener(e,()=>{
+   if(movie!==m)return
+   if(m.pending!==null&&el.readyState>=1&&['loadedmetadata','loadeddata','canplay'].includes(e))filmSeek(m.pending)
+   filmBuffer(m)
+  })
+ }
+ for(const e of ['waiting','stalled'])el.addEventListener(e,()=>{
+  if(!m.problem&&(!el.paused||el.seeking||el.readyState<1))filmNotice(m,'视频加载中…')
+ })
+ el.addEventListener('error',()=>{
+  if(movie===m&&el.hasAttribute('src'))filmProblem(m,'视频加载失败。请检查网络后点播放重试。')
+ })
+ el.addEventListener('play',()=>{if(movie!==m)return;cinema.querySelector('[data-film=play]').textContent='暂停';filmLoop(m)})
+ el.addEventListener('pause',()=>{if(movie!==m)return;cinema.querySelector('[data-film=play]').textContent='播放';filmTick(m)})
+ for(const e of ['seeked','timeupdate','ended'])el.addEventListener(e,()=>filmTick(m))
+ el.src=track.file
+ $('.scrub').oninput=e=>filmSeek(+e.target.value*track.fps)
+ $('.rate').onchange=e=>{el.playbackRate=+e.target.value}
+ $('.single input').onchange=()=>{m.hold=false}
+ paintFilm()
+}
+function filmLines(m){
+ const {q,full,coding,track}=m,k=track.kind
+ if(full)return coding?q.answer.split('\n'):track.cues.map(c=>c.action)
+ if(q.code)return q.code.split('\n')
+ if(k==='stack')return ['确认初始位','移动至过渡点','进入本轮','接近取料点','信号准备','吸附控制','定时等待','带料抬升','横向转移','按层高放置','信号准备','释放控制','定时等待','退出放料位','返回取料位上方','检查轮次','返回初始位']
+ return track.cues.map((c,i)=>k==='pendant'?String.fromCharCode(65+i)+'　观察构件':k==='route'?'第 '+(i+1)+' 段　观察轨迹':(i<3?'开机':'关机')+' · 第 '+(i<3?i+1:i-2)+' 步')
+}
+function paintFilm(){
+ const m=movie,{full,coding,track}=m,k=track.kind
+ const list=filmLines(m),mark=coding&&(full||m.q.code)?codeMarkup(list.join('\n')).split('\n'):list.map(esc)
+ $('.cueList').innerHTML=mark.map((s,j)=>'<div class="cueLine" data-l="'+(j+1)+'"><button class="cueN" aria-label="定位至第 '+(j+1)+' 行">'+String(j+1).padStart(2,'0')+'</button><span class="statement">'+s+'</span></div>').join('')
+ $('.studio').classList.toggle('masked',!full)
+ const b=cinema.querySelector('[data-film=reveal]')
+ b.textContent=full?'收起完整讲解':'展开完整'+(coding?'代码':'步骤')+'联动（按提示记录）'
+ $('.revealBox').hidden=!m.x||!!m.x.out
+ const copy=cinema.querySelector('[data-film=copy]');if(copy)copy.hidden=!full
+ let buttons=k==='stack'?['准备','第 1 轮','第 2 轮','第 3 轮','第 4 轮','第 5 轮','回程']:k==='square'?['起点','第 1 边','第 2 边','第 3 边','第 4 边','回程']:track.cues.map((c,j)=>k==='pendant'?String.fromCharCode(65+j):k==='route'?'第 '+(j+1)+' 段':String(j+1))
+ $('.filmJump').innerHTML=buttons.map((s,j)=>'<button data-j="'+j+'">'+s+'</button>').join('')
+ m.part=null;$('.termNote').hidden=true;m.idx=-1;filmTick(m)
+}
+function filmExplain(){
+ const m=movie,c=m.track.cues[m.idx],p=m.part
+ if(!p)return
+ const l=p.line,k=m.track.kind
+ const step=k==='stack'?Math.max(0,c.round-1):k==='route'?l-1:Math.max(0,Math.min(3,l-4))
+ const d=describe(m.q,p,step)
+ $('.termNote').hidden=false
+ if(k==='stack'&&c.round===0&&c.line<=2&&l>2)d.context='当前为循环前准备段。点第 '+String(l).padStart(2,'0')+' 行的行号，可跳到该行查看对应动作。'
+ $('.termNote').innerHTML='<button data-film="dismiss" aria-label="关闭说明">×</button><b>'+esc(p.word)+' · '+esc(d.name)+'</b><p>'+esc(d.text)+'</p><p class="detail">代入本题　'+esc(d.context)+'</p><p><strong>易错点　</strong>'+esc(d.error)+'</p>'
+}
+function filmTick(m){
+ if(movie!==m||!cinema.open)return
+ const {el,track,full}=m,cs=track.cues,last=cs.at(-1),speed=track.fps
+ let frame=Math.min(last.end-1,Math.floor(m.pending??((el.currentTime||0)*speed+.0001)))
+ if(m.idx>=0&&m.pending===null&&!el.paused&&!el.seeking&&$('.single input').checked&&frame>=cs[m.idx].end){
+  const f=cs[m.idx].end-1
+  el.pause();filmSeek(f);m.hold=true;return
+ }
+ const idx=cs.findIndex(c=>frame<c.end),c=cs[idx]
+ m.frame=frame
+ const time=m.pending===null?(el.currentTime||0):m.pending/speed
+ $('.scrub').value=time
+ $('.clock').textContent=filmClock(time)+' / '+filmClock(last.end/speed)
+ if(idx===m.idx)return
+ m.idx=idx
+ const lane=$('.cueList'),b=lane.querySelector('[data-l="'+c.line+'"]')
+ for(const a of lane.children)a.classList.toggle('running',a===b)
+ b.querySelector('button').setAttribute('aria-current','step')
+ for(const a of lane.querySelectorAll('.cueLine:not(.running) button[aria-current]'))a.removeAttribute('aria-current')
+ const y=b.offsetTop-(lane.clientHeight-b.offsetHeight)/2
+ if(el.paused||el.seeking||matchMedia('(prefers-reduced-motion: reduce)').matches)lane.scrollTop=y
+ else lane.scrollTo({top:y,behavior:'smooth'})
+ const k=track.kind,j=k==='stack'?(c.line===17?6:c.round):k==='square'?(c.line<4?0:Math.min(c.line-3,5)):idx
+ for(const a of $('.filmJump').children)a.classList.toggle('on',+a.dataset.j===j)
+ const lab=filmLines(m)[c.line-1]
+ const title=full?c.action:k==='square'?(c.line>=4&&c.line<=8?'第 '+(c.line-3)+' 空':'程序框架'):lab
+ let detail=full?c.info:'先观察，再对照参考解'
+ if(full&&k==='stack')detail+=(c.round?'　i = '+c.round+' · ΔZ '+(c.round-1)*2+' mm':'')+'　DO11 / DO12　'+c.io.split('').join(' / ')+([1,2,4,8,9,10,14,15,17].includes(c.line)?'　v150 · fine':'')
+ if(full&&k==='square'&&c.line>=3&&c.line<=7)detail+='　v500 · fine'
+ if(full&&k==='route')detail+='　tool1 · wobj1'
+ $('.filmStatus').innerHTML='<strong>'+String(c.line).padStart(2,'0')+'　'+esc(title)+'</strong><span>'+esc(detail)+'</span>'
+ $('.safeBar').textContent=title
+ const panel=$('.cueSummary')
+ panel.hidden=!full||k==='stack'
+ if(!panel.hidden){
+  const notes={
+   square:['过程从 PROC 开始，最后以 ENDPROC 结束。','程序从 PHome 开始。示意中未给出实际关节角。','以起点 P1 为偏移基准，画图时保持同一高度。','第一空沿 +X 移动 100 mm，Y 和 Z 不变。','第二空保留 X 的偏移量，再增加 100 mm 的 Y 偏移。','第三空只保留 Y 的偏移量，沿 −X 返回。','第四空回到 P1，现在四条边已经闭合。','第五空负责回到 PHome。对照第 2 行，核对指令和参数。','检查共填了四次直线运动和一次关节回程。'],
+   route:['p1 的 10 mm 转弯区用透明球示意。TCP 在抵达尖角前过渡，球面不代表实际轨迹或固定圆弧半径。','观察到达 p2 时的减速和停稳。fine 要求精确到点，示意停顿时间不代表程序里有 WaitTime。','各关节协调到达 p3。金色轨迹来自示例姿态的关节插补，实际路径取决于构型与初始姿态。'],
+   power:['先沿供电关系找到最上游。','上级线路已接通，再看系统层。','核对三个层级的指示灯。','先在示教器关闭系统，随后才切断设备供电。','从控制柜开始，向上一级检查。','此时控制柜已断电，下一步再处理上级线路。','核对三处指示灯。课堂模型的步骤不能替代现场规程。'],
+   pendant:['从左侧出线口辨认连接电缆。','屏幕承担显示和触摸输入。','找红色按钮和黄色底座。','看右侧握持区前方的操作杆。','对照原图 E 的两条引线，观察壳体底边。','背面握持区的长按键，注意与正面的摇杆区分。','沿背面收纳槽识别细长的触摸笔。','观察背面中央的小型复位按钮。']
+  }
+  panel.innerHTML='<strong>观察要点</strong><p>'+esc(notes[k][c.line-1])+'</p>'
+ }
+ filmExplain()
+}
+function filmLoop(m){
+ cancelAnimationFrame(m.raf);filmTick(m)
+ if(movie===m&&!m.el.paused)m.raf=requestAnimationFrame(()=>filmLoop(m))
+}
+function filmSeek(f,stop=false){
+ const m=movie;if(!m||!Number.isFinite(f))return
+ const v=m.el
+ m.hold=false
+ if(stop){m.attempt++;v.pause()}
+ m.pending=Math.max(0,Math.min(m.track.cues.at(-1).end-1,f))
+ if(v.readyState>=1&&!v.error&&Number.isFinite(v.duration)){
+  try{
+   v.currentTime=Math.min(v.duration,m.pending/m.track.fps+.0005)
+   m.pending=null
+   m.problem=false
+  }catch{
+   filmProblem(m,'暂时无法定位。请点播放重试。')
+  }
+ }
+ filmBuffer(m)
+ filmTick(m)
+}
+async function filmPlay(){
+ const m=movie;if(!m)return
+ const v=m.el,attempt=++m.attempt
+ if(!v.paused&&!v.error){v.pause();return}
+ m.problem=false
+ try{
+  if(v.error){m.pending=m.pending??m.frame;v.load()}
+  if(v.ended||m.frame>=m.track.cues.at(-1).end-1)filmSeek(0)
+  else if(m.hold)filmSeek(m.track.cues[m.idx].end)
+  else if(m.pending!==null&&v.readyState>=1)filmSeek(m.pending)
+  filmBuffer(m)
+  await v.play()
+ }catch(e){
+  if(movie!==m||m.attempt!==attempt||v.error)return
+  filmProblem(m,e.name==='NotAllowedError'?'浏览器暂停了播放。请再点一次播放。':'视频未能播放。请点播放重试。')
+ }
+}
+function filmTarget(l){
+ const {track,idx}=movie,c=track.cues[idx],round=Math.max(c.round,1)
+ const target=track.cues.find(t=>t.line===l&&(track.kind!=='stack'||l<3||l===17||t.round===round))
+ filmSeek(target.start,true)
+}
+cinema.addEventListener('click',async e=>{
+ const b=e.target.closest('button'),m=movie
+ if(!m)return
+ const {track,el}=m,k=track.kind,d=b?.dataset
+ if(d?.word){
+  e.stopPropagation()
+  m.part={word:d.word,line:+d.line,src:d.src,col:+d.col}
+  filmExplain()
+  return
+ }
+ if(e.target.closest('.cueLine'))return filmTarget(+e.target.closest('.cueLine').dataset.l)
+ if(d?.j!==undefined){
+  const j=+d.j
+  return filmSeek((k==='stack'?track.cues.find(c=>j===6?c.line===17:j?c.line===3&&c.round===j:c.line===1):track.cues[k==='square'?[2,3,4,5,6,7][j]:j]).start,true)
+ }
+ const cmd=d?.film
+ if(cmd==='play'||e.target===el)return filmPlay()
+ if(cmd==='close'){cinema.close();return}
+ if(cmd==='dismiss'){m.part=null;$('.termNote').hidden=true;return}
+ if(cmd==='reset'){filmSeek(0,true);filmPlay();return}
+ if(cmd==='copy'){
+  try{await navigator.clipboard.writeText(m.q.answer);b.textContent='已复制'}catch{b.textContent='请选中复制'}
+  setTimeout(()=>b.textContent='复制',1400)
+ }
+ if(cmd==='reveal'){m.full=!m.full;paintFilm()}
+ if(cmd==='full'){
+  const s=$('.studio')
+  try{
+   if(document.fullscreenElement)await document.exitFullscreen()
+   else if(s.requestFullscreen)await s.requestFullscreen()
+   else throw Error()
+  }catch{b.textContent=cinema.classList.toggle('expanded')?'退出全屏':'全屏'}
+ }
+})
+cinema.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&!e.target.closest('button,input,select')){e.preventDefault();filmPlay()}
+})
+document.addEventListener('fullscreenchange',()=>{if(movie)cinema.querySelector('[data-film=full]').textContent=document.fullscreenElement?'退出全屏':'全屏'})
+cinema.addEventListener('close',()=>{
+ const m=movie;if(!m||cinema.open)return
+ movie=null;cancelAnimationFrame(m.raf)
+ if(m.x){m.x.filmFrame=m.frame;save()}
+ m.el.pause();m.el.removeAttribute('src');m.el.load()
+ cinema.replaceChildren();cinema.className=''
+})
+
+
+</script>
+
+</body></html>
