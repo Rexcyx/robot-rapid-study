@@ -577,6 +577,7 @@ body:has(#cinema[open]){overflow:hidden}
 
 
 .filmNotice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#032c35ee;color:white;padding:9px 16px;border-radius:10px;width:max-content;max-width:85%;font:500 14px/1.5 system-ui,sans-serif;pointer-events:none;text-align:center;box-shadow:0 3px 16px #001b2590}
+.filmNotice button{pointer-events:auto;display:block;margin:7px auto 0;background:#aaf3de;color:#10353b;font-weight:700;padding:6px 13px;min-height:38px}
 #cinema{overscroll-behavior:contain}
 @media(max-width:700px){.filmHead{padding-top:env(safe-area-inset-top)}.studio{padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
 </style>
@@ -1577,8 +1578,18 @@ const filmClock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floo
 function filmNotice(m,text=''){
  if(movie!==m||!cinema.open)return
  const n=cinema.querySelector('.filmNotice')
+ if(text&&!n.hidden&&n.querySelector('button')&&!m.problem)return
+ if(!text||m.problem){clearTimeout(m.waitTimer);m.waitTimer=0}
  n.hidden=!text
  n.textContent=text
+ if(text&&!m.problem&&!m.waitTimer)m.waitTimer=setTimeout(()=>{
+  if(movie!==m||!cinema.open||n.hidden||m.problem)return
+  n.textContent='视频加载较慢'
+  const button=document.createElement('button')
+  button.dataset.film='retry'
+  button.textContent='从这里重试'
+  n.append(button)
+ },10000)
 }
 function filmBuffer(m){
  if(movie!==m||m.problem)return
@@ -1639,6 +1650,7 @@ function openMovie(id,lecture=false){
  el.addEventListener('pause',()=>{if(movie!==m)return;cinema.querySelector('[data-film=play]').textContent='播放';filmTick(m)})
  for(const e of ['seeked','timeupdate','ended'])el.addEventListener(e,()=>filmTick(m))
  el.src=track.file
+ filmBuffer(m)
  $('.scrub').oninput=e=>filmSeek(+e.target.value*track.fps)
  $('.rate').onchange=e=>{el.playbackRate=+e.target.value}
  $('.single input').onchange=()=>{m.hold=false}
@@ -1748,7 +1760,7 @@ async function filmPlay(){
  m.problem=false
  try{
   if(v.error){m.pending=m.pending??m.frame;v.load()}
-  if(v.ended||m.frame>=m.track.cues.at(-1).end-1)filmSeek(0)
+  if(m.pending===null&&(v.ended||m.frame>=m.track.cues.at(-1).end-1))filmSeek(0)
   else if(m.hold)filmSeek(m.track.cues[m.idx].end)
   else if(m.pending!==null&&v.readyState>=1)filmSeek(m.pending)
   filmBuffer(m)
@@ -1779,6 +1791,16 @@ cinema.addEventListener('click',async e=>{
   return filmSeek((k==='stack'?track.cues.find(c=>j===6?c.line===17:j?c.line===3&&c.round===j:c.line===1):track.cues[k==='square'?[2,3,4,5,6,7][j]:j]).start,true)
  }
  const cmd=d?.film
+ if(cmd==='retry'){
+  // Keep the requested line, including a seek made before metadata arrived.
+  m.attempt++
+  m.pending=m.pending??m.frame
+  m.hold=m.problem=false
+  filmNotice(m)
+  el.src=track.file+'?retry='+Date.now()
+  filmNotice(m,'视频加载中…')
+  return filmPlay()
+ }
  if(cmd==='play'||e.target===el)return filmPlay()
  if(cmd==='close'){cinema.close();return}
  if(cmd==='dismiss'){m.part=null;$('.termNote').hidden=true;return}
@@ -1803,7 +1825,7 @@ cinema.addEventListener('keydown',e=>{
 document.addEventListener('fullscreenchange',()=>{if(movie)cinema.querySelector('[data-film=full]').textContent=document.fullscreenElement?'退出全屏':'全屏'})
 cinema.addEventListener('close',()=>{
  const m=movie;if(!m||cinema.open)return
- movie=null;cancelAnimationFrame(m.raf)
+ movie=null;cancelAnimationFrame(m.raf);clearTimeout(m.waitTimer)
  if(m.x){m.x.filmFrame=m.frame;save()}
  m.el.pause();m.el.removeAttribute('src');m.el.load()
  cinema.replaceChildren();cinema.className=''
